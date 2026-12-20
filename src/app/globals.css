@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Dark mode follows the .dark class on <html>, set by the accessibility toolbar. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Page colours and type follow UXDT HTML Template 23 (Open Sans, mid blue, yellow label tabs,
+   charcoal and bronze tiles). The top bar, header, menu bar and hero follow the Drone Shakti Mission
+   portal (navy and deep blue), using the gov-* and accent colours below. */
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f3f6f9;
+  --surface-raised: #ffffff;
+  --text: #212020;
+  --text-muted: #555b61;
+  --border: #d6dde4;
+  --link: #0262af;
+  --heading: #003366;
+  --focus: #e08a00;
+}
+
+.dark {
+  --surface: #111418;
+  --surface-alt: #181c22;
+  --surface-raised: #1d222a;
+  --text: #ececec;
+  --text-muted: #aab2bb;
+  --border: #323a45;
+  --link: #6cb6f5;
+  --heading: #bfdcff;
+  --focus: #ffc61a;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-link: var(--link);
+  --color-heading: var(--heading);
+  --font-sans: var(--font-open-sans), var(--font-devanagari), system-ui, sans-serif;
+}
+
+@theme {
+  /* Drone Shakti style: top bar, header, menu bar, hero. */
+  --color-gov-blue: #004b87;
+  --color-gov-navy: #003366;
+  --color-gov-deep: #001f44;
+  /* A muted amber for buttons and highlights: calmer than a bright orange. */
+  --color-accent: #00508f;
+  --color-accent-dark: #003a6a;
+  --color-accent-soft: #8fb8e0;
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* Template 23 style: everything below the hero, the footer and inner pages. */
+  --color-t23-blue: #0262af;
+  --color-t23-blue-dark: #024a85;
+  --color-t23-navy: #0b2a49;
+  --color-t23-yellow: #ffc61a;
+  --color-t23-charcoal: #2f3235;
+  --color-t23-bronze: #b4690e;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Base styles live in the base layer so Tailwind utilities (text-white and so on) can override them. */
+@layer base {
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Moving content stops for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* A faint grid used behind the dark sections. */
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
