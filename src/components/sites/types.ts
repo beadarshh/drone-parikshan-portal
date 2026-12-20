@@ -1,7 +1,7 @@
 import type { SiteLimits } from "@/lib/fit";
 import type { Hours } from "@/lib/site-model";
 
-// One live site, as the Find Sites screens need it.
+// One live site, as the Find Testing Sites screens need it.
 export type SiteSummary = {
   id: string;
   slug: string;

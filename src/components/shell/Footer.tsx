@@ -3,7 +3,7 @@ import { footerLinks, site } from "@/config/site";
 
 export default function Footer() {
   return (
-    <footer className="mt-12 bg-t23-charcoal text-white">
+    <footer className="mt-12 bg-gov-deep text-white">
       <nav aria-label="Footer" className="border-b border-white/15">
         <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-1 gap-y-1 px-4 py-3 text-xs">
           {footerLinks.map((item, i) => (

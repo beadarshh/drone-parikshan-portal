@@ -1,3 +1,4 @@
+import { LinkRow } from "@/components/dashboard/ui";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import { Badge, EmptyRow, tableClass, tdClass, thClass } from "./ui";
@@ -20,7 +21,7 @@ export default function SitesTable({ sites }: { sites: SiteRow[] }) {
       <table className={tableClass}>
         <thead>
           <tr>
-            <th className={thClass}>Site</th>
+            <th className={thClass}>Testing site</th>
             <th className={thClass}>State</th>
             <th className={thClass}>Items</th>
             <th className={thClass}>Status</th>
@@ -36,12 +37,12 @@ export default function SitesTable({ sites }: { sites: SiteRow[] }) {
             <EmptyRow colSpan={7}>
               You have not added a site yet.{" "}
               <Link href="/owner/sites/new" className="font-semibold">
-                Add your first site
+                Add your first testing site
               </Link>
             </EmptyRow>
           ) : (
             sites.map((s) => (
-              <tr key={s.id}>
+              <LinkRow key={s.id} href={`/owner/sites/${s.id}`}>
                 <td className={`${tdClass} font-semibold`}>{s.name}</td>
                 <td className={tdClass}>{s.state ?? "-"}</td>
                 <td className={tdClass}>{s.site_items?.[0]?.count ?? 0}</td>
@@ -58,7 +59,7 @@ export default function SitesTable({ sites }: { sites: SiteRow[] }) {
                     Website
                   </Link>
                 </td>
-              </tr>
+              </LinkRow>
             ))
           )}
         </tbody>

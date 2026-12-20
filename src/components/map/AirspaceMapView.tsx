@@ -52,7 +52,7 @@ export default function AirspaceMapView({ points }: { points: MapPoint[] }) {
         {error
           ? "The airspace zones could not be loaded. Please refresh the page."
           : zones
-            ? `${zones.features.length} airspace zones loaded. Zoom in to an airport to see its red and yellow zones. The blue dots are live test sites.`
+            ? `${zones.features.length} airspace zones loaded. Zoom in to an airport to see its red and yellow zones. The blue dots are live testing sites.`
             : "Loading the airspace zones..."}
       </p>
     </MapFrame>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import SitesMapView from "@/components/map/SitesMapView";
 import SiteFilters, { type DroneOption } from "./SiteFilters";
-import { Badge, EmptyRow, Panel, buttonClass, ghostButtonClass, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, buttonClass, ghostButtonClass, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 import { droneFit, limitsSummary, type DroneDetails, type FitResult } from "@/lib/fit";
 import { formatMoney } from "@/lib/format";
 import { hoursSummary, kindInfo } from "@/lib/site-model";
@@ -12,7 +12,7 @@ import { emptyFilters, matchesFilters, toPoints, type SiteSummary } from "./type
 
 type Drone = DroneOption & DroneDetails;
 
-// The operator's Find Sites: a map of the matching sites and a detailed table. The same filters, plus the check
+// The operator's Find Testing Sites: a map of the matching sites and a detailed table. The same filters, plus the check
 // against one of the operator's drones, are inside the map when it is expanded.
 export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSummary[]; drones: Drone[] }) {
   const [filters, setFilters] = useState(emptyFilters);
@@ -37,17 +37,17 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
         </div>
       </div>
 
-      <Panel title={`Live sites (${rows.length})`}>
+      <Panel title={`Live testing sites (${rows.length})`}>
         {drones.length === 0 && (
           <p className="border-b border-line bg-surface-alt px-5 py-3 text-sm text-muted">
-            <Link href="/app/drones">Add a drone</Link> to see which sites fit it.
+            <Link href="/app/drones">Add a drone</Link> to see which testing sites fit it.
           </p>
         )}
         <div className="overflow-x-auto">
           <table className={`${tableClass} min-w-[60rem]`}>
             <thead>
               <tr>
-                <th className={thClass}>Site</th>
+                <th className={thClass}>Testing site</th>
                 <th className={thClass}>Pads and price</th>
                 <th className={thClass}>Items offered</th>
                 <th className={thClass}>Rules</th>
@@ -60,12 +60,12 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
             </thead>
             <tbody>
               {rows.length === 0 ? (
-                <EmptyRow colSpan={drone ? 7 : 6}>No sites match. Try fewer filters.</EmptyRow>
+                <EmptyRow colSpan={drone ? 7 : 6}>No testing sites match. Try fewer filters.</EmptyRow>
               ) : (
                 rows.map((s) => {
                   const fit = fits.get(s.id);
                   return (
-                    <tr key={s.id}>
+                    <LinkRow key={s.id} href={`/app/sites/${s.slug}`}>
                       <td className={tdClass}>
                         <Link href={`/app/sites/${s.slug}`} className="font-semibold">
                           {s.name}
@@ -126,7 +126,7 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
                           </Link>
                         </div>
                       </td>
-                    </tr>
+                    </LinkRow>
                   );
                 })
               )}

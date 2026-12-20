@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingStatusLabel, formatDateTime, formatMoney, formatRange } from "@/lib/format";
-import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
 export const metadata: Metadata = { title: "Bookings" };
 
@@ -41,7 +41,7 @@ export default async function AdminBookings() {
           <thead>
             <tr>
               <th className={thClass}>Reference</th>
-              <th className={thClass}>Site</th>
+              <th className={thClass}>Testing site</th>
               <th className={thClass}>Operator and drone</th>
               <th className={thClass}>When</th>
               <th className={thClass}>Status</th>
@@ -55,7 +55,7 @@ export default async function AdminBookings() {
               <EmptyRow colSpan={8}>No bookings have been made yet.</EmptyRow>
             ) : (
               rows.map((b) => (
-                <tr key={b.id}>
+                <LinkRow key={b.id} href={`/admin/bookings/${b.id}`}>
                   <td className={`${tdClass} font-mono text-xs`}>{b.reference_no}</td>
                   <td className={tdClass}>
                     <Link href={`/admin/sites/${b.site_id}`} className="font-semibold">
@@ -81,7 +81,7 @@ export default async function AdminBookings() {
                   </td>
                   <td className={tdClass}>{formatMoney(b.total)}</td>
                   <td className={`${tdClass} text-xs`}>{formatDateTime(b.created_at)}</td>
-                </tr>
+                </LinkRow>
               ))
             )}
           </tbody>

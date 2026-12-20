@@ -24,8 +24,8 @@ export default function DetailsForm({ details, onChange }: { details: SiteDetail
   return (
     <div className="grid gap-8 p-5 lg:grid-cols-2">
       <div className="space-y-5">
-        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">About the site</h3>
-        <Field label="Site name" htmlFor="site-name" required>
+        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">About the testing site</h3>
+        <Field label="Testing site name" htmlFor="site-name" required>
           <TextInput id="site-name" value={details.name} onChange={(e) => set({ name: e.target.value })} required minLength={3} />
         </Field>
         <Field label="State or union territory" htmlFor="site-state">
@@ -68,7 +68,7 @@ export default function DetailsForm({ details, onChange }: { details: SiteDetail
       </div>
 
       <div className="space-y-5">
-        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">Which drones and flights the site accepts</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">Which drones and flights the testing site accepts</h3>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Heaviest drone (kg)" htmlFor="limit-weight">
             <TextInput id="limit-weight" type="number" min="0" step="0.5" value={details.limits.max_mtow_kg} onChange={(e) => setLimits({ max_mtow_kg: Number(e.target.value) })} />
@@ -78,7 +78,7 @@ export default function DetailsForm({ details, onChange }: { details: SiteDetail
           </Field>
         </div>
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold text-ink">Drone categories</legend>
+          <legend className="mb-2 text-sm font-semibold text-ink">Drone classes accepted</legend>
           <div className="flex flex-wrap gap-4">
             {DRONE_CATEGORIES.map((c) => (
               <label key={c} className="flex items-center gap-1.5 text-sm capitalize text-ink">

@@ -85,7 +85,7 @@ export default function ItemsPanel({ items, selectedKey, badKeys, onSelect, onCh
           </Field>
           <Field label="Who provides it" htmlFor="new-mode">
             <select id="new-mode" value={mode} onChange={(e) => setMode(e.target.value as "provided" | "brought_in")} className={inputClass}>
-              <option value="provided">The site provides it</option>
+              <option value="provided">The testing site provides it</option>
               <option value="brought_in" disabled={info.flying}>
                 Operators bring it (a zone)
               </option>
@@ -140,7 +140,7 @@ export default function ItemsPanel({ items, selectedKey, badKeys, onSelect, onCh
                     </Field>
                     <Field label="Provided by" htmlFor={`mode-${item.key}`}>
                       <select id={`mode-${item.key}`} value={selected.mode} onChange={(e) => update(item.key, { mode: e.target.value as "provided" | "brought_in" })} className={inputClass}>
-                        <option value="provided">The site</option>
+                        <option value="provided">The testing site</option>
                         <option value="brought_in" disabled={sel.flying}>
                           Operators
                         </option>

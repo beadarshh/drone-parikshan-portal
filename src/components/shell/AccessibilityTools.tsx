@@ -13,7 +13,7 @@ const btn =
   "inline-flex h-6 min-w-6 items-center justify-center rounded border border-line bg-surface-alt px-1.5 text-[11px] font-bold text-ink hover:border-gov-blue hover:text-link disabled:opacity-40";
 
 // Text size, dark mode and the language switch shown in the top bar.
-export default function AccessibilityTools({ showLanguage = true }: { showLanguage?: boolean }) {
+export default function AccessibilityTools({ showLanguage = false }: { showLanguage?: boolean }) {
   const a11y = useSyncExternalStore(subscribeA11y, getA11ySnapshot, getA11yServerSnapshot);
   const [notice, setNotice] = useState("");
 

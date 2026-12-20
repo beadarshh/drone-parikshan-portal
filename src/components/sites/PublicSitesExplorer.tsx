@@ -8,7 +8,7 @@ import { limitsSummary } from "@/lib/fit";
 import { kindInfo } from "@/lib/site-model";
 import { emptyFilters, matchesFilters, toPoints, type SiteSummary } from "./types";
 
-// The public Find Sites page: the basic search (name, state, what a site offers), a map and the site cards.
+// The public Find Testing Sites page: the basic search (name, state, what a site offers), a map and the site cards.
 // A site opens its own page, which is its published website when it has one.
 const hrefOf = (s?: SiteSummary) => (s ? `/sites/${s.slug}` : "/sites");
 
@@ -41,7 +41,7 @@ export default function PublicSitesExplorer({ sites }: { sites: SiteSummary[] })
                 {s.state ?? "India"}, {s.ownerName}
               </p>
               <p className="mt-2 line-clamp-2 text-sm text-ink">{s.description}</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="What the site offers">
+              <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="What the testing site offers">
                 <li className="rounded bg-surface-alt px-2 py-0.5 text-xs text-muted">
                   {s.padCount} pad{s.padCount === 1 ? "" : "s"}
                 </li>
@@ -55,13 +55,13 @@ export default function PublicSitesExplorer({ sites }: { sites: SiteSummary[] })
               </ul>
               <p className="mt-2 text-xs text-muted">{limitsSummary(s.limits)}</p>
               <Link href={hrefOf(s)} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-xs font-bold uppercase tracking-wide">
-                View site
+                View testing site
               </Link>
             </li>
           ))}
         </ul>
 
-        {shown.length === 0 && <p className="rounded border border-line bg-surface-alt p-5 text-sm text-ink">No sites match. Try fewer filters.</p>}
+        {shown.length === 0 && <p className="rounded border border-line bg-surface-alt p-5 text-sm text-ink">No testing sites match. Try fewer filters.</p>}
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ export default function RegisterPage() {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Register your organisation to book test sites, or to list your own."
+      subtitle="Register your organisation to book testing sites, or to list your own."
       wide
     >
       <Suspense fallback={null}>

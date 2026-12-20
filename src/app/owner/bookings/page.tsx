@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingStatusLabel, formatDate, formatMoney, formatRange } from "@/lib/format";
-import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, LinkRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
 import RequestActions from "@/components/owner/RequestActions";
 
 export const metadata: Metadata = { title: "Bookings" };
@@ -89,14 +89,14 @@ export default async function OwnerRequests() {
     <>
       <Panel title={`Waiting for your decision (${rows.length})`}>
         {rows.length === 0 ? (
-          <p className="p-5 text-sm text-muted">No requests are waiting. Booking requests for your live sites will appear here.</p>
+          <p className="p-5 text-sm text-muted">No requests are waiting. Booking requests for your live testing sites will appear here.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className={`${tableClass} min-w-[56rem]`}>
               <thead>
                 <tr>
                   <th className={thClass}>Reference</th>
-                  <th className={thClass}>Site</th>
+                  <th className={thClass}>Testing site</th>
                   <th className={thClass}>Operator and drone</th>
                   <th className={thClass}>When</th>
                   <th className={thClass}>Total</th>
@@ -108,7 +108,7 @@ export default async function OwnerRequests() {
                 {rows.map((r) => {
                   const b = r.bookings;
                   return (
-                    <tr key={r.id}>
+                    <LinkRow key={r.id} href={`/owner/bookings/${b?.id}`}>
                       <td className={`${tdClass} align-top font-mono text-xs`}>{b?.reference_no}</td>
                       <td className={`${tdClass} align-top`}>
                         <p className="font-semibold">{first(b?.sites ?? null)?.name ?? "-"}</p>
@@ -127,7 +127,7 @@ export default async function OwnerRequests() {
                       <td className={`${tdClass} align-top`}>
                         <RequestActions approvalId={r.id} />
                       </td>
-                    </tr>
+                    </LinkRow>
                   );
                 })}
               </tbody>
@@ -143,7 +143,7 @@ export default async function OwnerRequests() {
               <thead>
                 <tr>
                   <th className={thClass}>Reference</th>
-                  <th className={thClass}>Site</th>
+                  <th className={thClass}>Testing site</th>
                   <th className={thClass}>Operator and drone</th>
                   <th className={thClass}>When</th>
                   <th className={thClass}>Status</th>
@@ -153,10 +153,10 @@ export default async function OwnerRequests() {
               </thead>
               <tbody>
                 {all.length === 0 ? (
-                  <EmptyRow colSpan={7}>No bookings yet. Requests for your live sites will appear here.</EmptyRow>
+                  <EmptyRow colSpan={7}>No bookings yet. Requests for your live testing sites will appear here.</EmptyRow>
                 ) : (
                   all.map((b) => (
-                    <tr key={b.id}>
+                    <LinkRow key={b.id} href={`/owner/bookings/${b.id}`}>
                       <td className={`${tdClass} font-mono text-xs`}>{b.reference_no}</td>
                       <td className={`${tdClass} font-semibold`}>{first(b.sites)?.name ?? "-"}</td>
                       <td className={tdClass}>
@@ -170,7 +170,7 @@ export default async function OwnerRequests() {
                       </td>
                       <td className={tdClass}>{b.payment_status === "paid" ? "Paid" : "Unpaid"}</td>
                       <td className={tdClass}>{formatMoney(b.total)}</td>
-                    </tr>
+                    </LinkRow>
                   ))
                 )}
               </tbody>

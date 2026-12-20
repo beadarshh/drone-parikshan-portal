@@ -19,7 +19,7 @@ type Row = {
 
 type ItemRow = { site_id: string; kind: string; mode: string; price: number; stock: number };
 
-// Every live site with what the Find Sites screens show: its centre on the map, lowest pad price and items.
+// Every live site with what the Find Testing Sites screens show: its centre on the map, lowest pad price and items.
 export async function loadSiteSummaries(): Promise<SiteSummary[]> {
   const supabase = await createClient();
   const { data } = await supabase

@@ -16,14 +16,15 @@ export type CurrentUser = {
   orgNote: string | null;
 };
 
-// Who is signed in. The token is checked with Supabase and the profile is read from the database, so this is the
+// Who is signed in. The signed token is verified and the profile is read from the database, so this is the
 // check to trust (the proxy only does a quick one). Reading it uses cookies, so call it inside <Suspense>.
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
+  // The token's signature is checked here against the project's public keys, with no call to Supabase's auth server.
+  const { data: tokenData } = await supabase.auth.getClaims();
+  const claims = tokenData?.claims;
+  if (!claims?.sub) return null;
+  const user = { id: claims.sub, email: (claims.email as string | undefined) ?? "" };
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -35,7 +36,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const org = Array.isArray(profile.orgs) ? profile.orgs[0] : profile.orgs;
   return {
     id: user.id,
-    email: user.email ?? "",
+    email: user.email,
     name: profile.name,
     role: profile.role,
     orgId: profile.org_id ?? null,

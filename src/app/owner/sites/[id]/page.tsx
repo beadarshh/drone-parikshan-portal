@@ -13,7 +13,7 @@ import {
   type PolygonGeometry,
 } from "@/lib/site-model";
 
-export const metadata: Metadata = { title: "Edit Site" };
+export const metadata: Metadata = { title: "Edit Testing Site" };
 
 // The database returns geometry as GeoJSON with an extra "crs" entry; keep only the shape.
 function cleanPolygon(g: unknown): PolygonGeometry | null {

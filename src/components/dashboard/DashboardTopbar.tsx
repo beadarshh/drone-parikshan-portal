@@ -10,25 +10,28 @@ const labels: Record<string, string> = {
   "/app/dashboard": "Dashboard",
   "/app/bookings": "My Bookings",
   "/app/drones": "My Drones",
-  "/app/sites": "Find Sites",
-  "/app/book": "Book a Site",
+  "/app/sites": "Find Testing Sites",
+  "/app/book": "Book a Testing Site",
   "/owner/dashboard": "Dashboard",
-  "/owner/sites": "My Sites",
-  "/owner/sites/new": "Add a Site",
+  "/owner/sites": "My Testing Sites",
+  "/owner/sites/new": "Add a Testing Site",
   "/owner/bookings": "Bookings",
   "/app/profile": "My Profile",
   "/owner/profile": "My Profile",
   "/admin/dashboard": "Overview",
   "/admin/organisations": "Organisations",
-  "/admin/sites": "Sites",
+  "/admin/sites": "Testing Sites",
   "/admin/bookings": "Bookings",
 };
 
 const details: Record<string, string> = {
   "/app/bookings": "Booking details",
-  "/app/sites": "Site details",
-  "/owner/sites": "Edit site",
-  "/admin/sites": "Site details",
+  "/app/sites": "Testing site details",
+  "/owner/bookings": "Booking details",
+  "/admin/bookings": "Booking details",
+  "/admin/organisations": "Organisation details",
+  "/owner/sites": "Edit testing site",
+  "/admin/sites": "Testing site details",
 };
 
 const homes: Record<string, { href: string; label: string }> = {

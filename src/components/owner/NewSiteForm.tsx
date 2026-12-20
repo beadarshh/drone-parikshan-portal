@@ -26,7 +26,7 @@ export default function NewSiteForm() {
   return (
     <form onSubmit={onSubmit} className="max-w-3xl space-y-5 p-5">
       {error && <ErrorNote>{error}</ErrorNote>}
-      <Field label="Site name" htmlFor="name" required>
+      <Field label="Testing site name" htmlFor="name" required>
         <TextInput id="name" name="name" required minLength={3} placeholder="Himalayan Foothills Test Range" />
       </Field>
       <Field label="State or union territory" htmlFor="state">
@@ -37,12 +37,12 @@ export default function NewSiteForm() {
           ))}
         </datalist>
       </Field>
-      <Field label="Description" htmlFor="description" hint="A few lines about the ground, what is nearby and what the site is good for.">
+      <Field label="Description" htmlFor="description" hint="A few lines about the ground, what is nearby and what the testing site is good for.">
         <textarea id="description" name="description" rows={4} className={inputClass} />
       </Field>
-      <p className="text-sm text-muted">Next you will draw the site on the map and add its pads and items.</p>
+      <p className="text-sm text-muted">Next you will draw the testing site on the map and add its pads and items.</p>
       <button type="submit" className={primaryButton} disabled={pending}>
-        {pending ? "Creating..." : "Create site and open the map"}
+        {pending ? "Creating..." : "Create testing site and open the map"}
       </button>
     </form>
   );

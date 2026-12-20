@@ -6,33 +6,37 @@ export const metadata: Metadata = { title: "Help" };
 const faqs = [
   {
     q: "Is a booking confirmed straight away?",
-    a: "No. A booking is a request. It is confirmed as soon as the site owner approves it. Payment is a mock for now, so it is marked as paid automatically.",
+    a: "A booking is a request until the site owner approves it. Once approved, it is confirmed straight away.",
   },
   {
     q: "What does a booking cover?",
-    a: "The pad or runway, the airspace blocks your flight touches and the items you add, all reserved together. If one of them is not free, none is reserved.",
+    a: "The pads or runway you choose and the items you add, all reserved together. If one of them is not free, none is reserved.",
   },
   {
-    q: "Why can't I see a site?",
-    a: "Sites that do not fit your drone, for example because of weight, category or range, are hidden. The search results list why each hidden site was not shown.",
+    q: "Why can't I see a testing site?",
+    a: "Use the drone check on the Find Testing Sites page in your dashboard. It shows which testing sites suit each of your drones and why a testing site does not, for example because of weight, class or range.",
   },
   {
-    q: "What do the zone colours mean?",
-    a: "Green needs no permission. Yellow needs permission from air traffic control. Red needs permission from the central government and the zone owner.",
+    q: "What do I need to register?",
+    a: "Your organisation's name, PAN and address, and a mobile number and email address to receive the one-time code.",
   },
   {
     q: "Can I bring my own equipment?",
-    a: "Only where the site owner allows it. The owner sets a rule for each item, a limit and a zone on the map where it may be placed.",
+    a: "Only where the site owner allows it. The owner sets a limit for each item and a zone on the map where it may be placed.",
   },
   {
-    q: "What happens if an approval is refused?",
-    a: "Everything you held is released and the reason is shown to you.",
+    q: "What happens if my request is refused?",
+    a: "Everything you held is released and the owner's reason is shown on the booking.",
+  },
+  {
+    q: "Can I change my details?",
+    a: "Yes. Open My Profile in your dashboard to update your name, mobile number and organisation details.",
   },
 ];
 
 export default function HelpPage() {
   return (
-    <InnerPage title="Help" intro="Answers to common questions about booking a site and its airspace.">
+    <InnerPage title="Help" intro="Answers to common questions about booking a site.">
       <section id="faqs" aria-labelledby="faq-heading" className="max-w-4xl scroll-mt-4">
         <h2 id="faq-heading" className="text-lg font-bold text-ink">
           Frequently asked questions

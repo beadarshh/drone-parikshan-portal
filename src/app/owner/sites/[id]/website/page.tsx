@@ -9,7 +9,7 @@ import type { Branding } from "@/lib/branding";
 import WebsiteForm from "@/components/owner/WebsiteForm";
 import { PageHeader } from "@/components/dashboard/ui";
 
-export const metadata: Metadata = { title: "Site website" };
+export const metadata: Metadata = { title: "Testing site website" };
 
 export default function WebsitePage({ params }: { params: Promise<{ id: string }> }) {
   return (
@@ -36,7 +36,7 @@ async function Website({ params }: { params: Promise<{ id: string }> }) {
         description={`The website of ${site.name}, as visitors see it.`}
         actions={
           <Link href={`/owner/sites/${site.id}`} className="self-center text-sm font-semibold">
-            Back to the site editor
+            Back to the testing site editor
           </Link>
         }
       />

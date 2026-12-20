@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingStatusLabel, formatMoney, formatRange } from "@/lib/format";
-import { Badge, EmptyRow, Panel, buttonClass, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, buttonClass, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
 export const metadata: Metadata = { title: "My Bookings" };
 
@@ -22,7 +22,7 @@ export default async function OperatorBookings() {
         title={`All bookings (${rows.length})`}
         actions={
           <Link href="/app/sites" className={buttonClass}>
-            Find a test site
+            Find a testing site
           </Link>
         }
       >
@@ -31,7 +31,7 @@ export default async function OperatorBookings() {
             <thead>
               <tr>
                 <th className={thClass}>Reference</th>
-                <th className={thClass}>Site</th>
+                <th className={thClass}>Testing site</th>
                 <th className={thClass}>When</th>
                 <th className={thClass}>Status</th>
                 <th className={thClass}>Payment</th>
@@ -43,7 +43,7 @@ export default async function OperatorBookings() {
                 <EmptyRow colSpan={6}>You have not made any booking requests yet.</EmptyRow>
               ) : (
                 rows.map((b) => (
-                  <tr key={b.id}>
+                  <LinkRow key={b.id} href={`/app/bookings/${b.id}`}>
                     <td className={`${tdClass} font-mono text-xs`}>
                       <Link href={`/app/bookings/${b.id}`}>{b.reference_no}</Link>
                     </td>
@@ -56,7 +56,7 @@ export default async function OperatorBookings() {
                     </td>
                     <td className={tdClass}>{b.payment_status === "paid" ? "Paid" : "Unpaid"}</td>
                     <td className={tdClass}>{formatMoney(b.total)}</td>
-                  </tr>
+                  </LinkRow>
                 ))
               )}
             </tbody>

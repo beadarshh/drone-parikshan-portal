@@ -17,7 +17,7 @@ export default function SitesMapView({ points, panel, hrefBase = "/sites", hrefF
     <MapFrame title="Find sites on the map" panel={panel}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <BasemapSwitch value={basemap} onChange={setBasemap} />
-        <p className="text-xs text-muted">Click a dot to open the site.</p>
+        <p className="text-xs text-muted">Click a dot to open the testing site.</p>
       </div>
       <div className={`h-[26rem] ${mapBoxClass}`}>
         <SiteMapDynamic

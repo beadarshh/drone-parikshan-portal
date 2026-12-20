@@ -91,15 +91,15 @@ const operators = [
   {
     email: `operator1@${DEMO_DOMAIN}`, name: "Kiran Menon", org: "Skyline Dynamics Pvt Ltd", pan: "AABCS2345B", gstin: "29AABCS2345B1Z9", address: "Bengaluru, Karnataka",
     drones: [
-      { name: "Surveyor X4", category: "small", mtow_kg: 4.5, range_km: 8, launch_type: "vtol" },
-      { name: "Heavy Lifter H8", category: "medium", mtow_kg: 24, range_km: 12, launch_type: "vtol" },
+      { name: "Surveyor X4", category: "rotorcraft", sub_category: "rpas", drone_class: "small", mtow_kg: 4.5, range_km: 8 },
+      { name: "Heavy Lifter H8", category: "rotorcraft", sub_category: "rpas", drone_class: "small", mtow_kg: 24, range_km: 12 },
     ],
   },
   {
     email: `operator2@${DEMO_DOMAIN}`, name: "Farah Siddiqui", org: "Vayu Robotics Pvt Ltd", pan: "AAECV3456C", gstin: "27AAECV3456C1Z4", address: "Pune, Maharashtra",
     drones: [
-      { name: "Falcon FW-2", category: "small", mtow_kg: 6.2, range_km: 40, launch_type: "runway" },
-      { name: "Nano Scout", category: "nano", mtow_kg: 0.4, range_km: 2, launch_type: "hand" },
+      { name: "Falcon FW-2", category: "aeroplane", sub_category: "autonomous", drone_class: "small", mtow_kg: 6.2, range_km: 40 },
+      { name: "Nano Scout", category: "rotorcraft", sub_category: "rpas", drone_class: "micro", mtow_kg: 0.4, range_km: 2 },
     ],
   },
 ];
@@ -212,8 +212,8 @@ export async function seed(client) {
     await createUser(client, o.email, o.name, "operator", rows[0].id);
     for (const d of o.drones) {
       await client.query(
-        "insert into drones (org_id, name, category, mtow_kg, range_km, launch_type) values ($1, $2, $3, $4, $5, $6)",
-        [rows[0].id, d.name, d.category, d.mtow_kg, d.range_km, d.launch_type]
+        "insert into drones (org_id, name, category, sub_category, drone_class, mtow_kg, range_km) values ($1, $2, $3, $4, $5, $6, $7)",
+        [rows[0].id, d.name, d.category, d.sub_category, d.drone_class, d.mtow_kg, d.range_km]
       );
     }
   }

@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { loadOrgs, statusBadge, statusText } from "@/lib/admin-data";
 import { formatDate } from "@/lib/format";
-import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 import OrgReviewActions from "@/components/admin/OrgReviewActions";
 
 export const metadata: Metadata = { title: "Organisations" };
@@ -27,7 +27,7 @@ export default async function AdminOrganisations() {
               <th className={thClass}>PAN and GSTIN</th>
               <th className={thClass}>Address</th>
               <th className={thClass}>People</th>
-              <th className={thClass}>Sites</th>
+              <th className={thClass}>Testing sites</th>
               <th className={thClass}>Registered</th>
               <th className={thClass}>Decision</th>
             </tr>
@@ -37,7 +37,7 @@ export default async function AdminOrganisations() {
               <EmptyRow colSpan={9}>No organisations have registered yet.</EmptyRow>
             ) : (
               orgs.map((o) => (
-                <tr key={o.id}>
+                <LinkRow key={o.id} href={`/admin/organisations/${o.id}`}>
                   <td className={`${tdClass} align-top font-semibold`}>{o.name}</td>
                   <td className={`${tdClass} align-top capitalize`}>{o.type}</td>
                   <td className={`${tdClass} align-top`}>
@@ -63,7 +63,7 @@ export default async function AdminOrganisations() {
                   <td className={`${tdClass} align-top`}>{o.type === "owner" ? (siteCount.get(o.id) ?? 0) : "-"}</td>
                   <td className={`${tdClass} align-top`}>{formatDate(o.created_at)}</td>
                   <td className={`${tdClass} align-top`}>{o.type === "owner" ? <OrgReviewActions orgId={o.id} status={o.status} /> : <span className="text-muted">Not needed</span>}</td>
-                </tr>
+                </LinkRow>
               ))
             )}
           </tbody>

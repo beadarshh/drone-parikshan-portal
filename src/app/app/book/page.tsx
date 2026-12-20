@@ -10,7 +10,7 @@ import { PageHeader, Panel } from "@/components/dashboard/ui";
 import BookingWizard, { type WizardData } from "@/components/booking/BookingWizard";
 import type { ItemRules } from "@/lib/site-model";
 
-export const metadata: Metadata = { title: "Book a Site" };
+export const metadata: Metadata = { title: "Book a Testing Site" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -30,9 +30,9 @@ export default async function BookPage({ searchParams }: { searchParams: SearchP
   if (!site) {
     return (
       <>
-        <Panel title="Site not found">
+        <Panel title="Testing site not found">
           <p className="p-5 text-sm text-ink">
-            That site is not available for booking. <Link href="/app/sites">Find another site</Link>.
+            That testing site is not available for booking. <Link href="/app/sites">Find another testing site</Link>.
           </p>
         </Panel>
       </>
@@ -43,7 +43,7 @@ export default async function BookPage({ searchParams }: { searchParams: SearchP
     supabase.from("sites").select("boundary, operating_area").eq("id", site.id).single(),
     supabase.from("site_items").select("id, kind, mode, name, geometry, stock, unit, price, rules").eq("site_id", site.id).order("created_at").order("name"),
     supabase.rpc("site_airspaces", { p_site: site.id }),
-    supabase.from("drones").select("id, name, category, mtow_kg, range_km, launch_type").order("name"),
+    supabase.from("drones").select("id, name, category, sub_category, drone_class, mtow_kg, range_km").order("name"),
   ]);
 
   const rows = itemsResult.data ?? [];
@@ -89,7 +89,7 @@ export default async function BookPage({ searchParams }: { searchParams: SearchP
         description={site.name}
         actions={
           <Link href={`/app/sites/${site.slug}`} className="text-sm font-semibold">
-            View the site page
+            View the testing site page
           </Link>
         }
       />
@@ -102,12 +102,12 @@ async function SiteChooser() {
   const supabase = await createClient();
   const [{ data: sites }, { data: drones }] = await Promise.all([
     supabase.from("live_sites").select("slug, name, state, limits, owner_name, kinds").order("name"),
-    supabase.from("drones").select("id, category, mtow_kg, range_km, launch_type"),
+    supabase.from("drones").select("id, category, sub_category, drone_class, mtow_kg, range_km"),
   ]);
 
   return (
     <>
-      <p className="mb-6 max-w-3xl text-sm text-muted">Choose the site you want to book. You can also search by place or by what a site offers on the Find Sites page.</p>
+      <p className="mb-6 max-w-3xl text-sm text-muted">Choose the testing site you want to book. You can also search by place or by what a testing site offers on the Find Testing Sites page.</p>
       <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {(sites ?? []).map((s) => {
           const fitting = (drones ?? []).filter((d) => droneFit({ ...d, mtow_kg: Number(d.mtow_kg), range_km: Number(d.range_km) }, s.limits, s.kinds).fits).length;
@@ -125,7 +125,7 @@ async function SiteChooser() {
                 href={`/app/book?site=${s.slug}`}
                 className="mt-4 inline-block self-start rounded bg-t23-blue px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-t23-blue-dark"
               >
-                Book this site
+                Book this testing site
               </Link>
             </li>
           );

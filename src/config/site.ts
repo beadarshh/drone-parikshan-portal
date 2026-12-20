@@ -3,7 +3,7 @@
 export const site = {
   name: "Drone Parikshan Portal",
   nameHi: "ड्रोन परीक्षण पोर्टल",
-  tagline: "Book drone test sites and airspace in one place",
+  tagline: "Book drone testing sites online",
   // Department line shown in the top bar and the header. Leave both empty to hide it.
   department: { en: "", hi: "" },
   // Emblem shown at the left of the header. A path under /public, or a remote image on an allowed host
@@ -24,8 +24,7 @@ export const mainNav: NavItem[] = [
       { label: "How it works", href: "/how-it-works" },
     ],
   },
-  { label: "Find Sites", href: "/sites" },
-  { label: "Airspace Map", href: "/airspace" },
+  { label: "Find Testing Sites", href: "/sites" },
   {
     label: "Help Desk",
     href: "/help",
@@ -41,8 +40,7 @@ export const authNav: NavLink[] = [
 export const footerLinks: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "How it works", href: "/how-it-works" },
-  { label: "Find Sites", href: "/sites" },
-  { label: "Airspace Map", href: "/airspace" },
+  { label: "Find Testing Sites", href: "/sites" },
   { label: "Help", href: "/help" },
   { label: "FAQs", href: "/help#faqs" },
 ];

@@ -1,67 +1,34 @@
 import Link from "next/link";
 
-const arrow = (
-  <svg width="10" height="10" viewBox="0 0 12 12" className="mt-1.5 shrink-0 text-t23-blue dark:text-link" fill="currentColor" aria-hidden="true">
-    <path d="M1 5h7L5.5 2.5 6.5 1.5 11 6l-4.5 4.5-1-1L8 7H1z" />
-  </svg>
-);
+const steps = [
+  { title: "Register", text: "Create an operator account for your organisation and add your drones." },
+  { title: "Choose a testing site", text: "Search by place or by what you need, and open a testing site to see its map, rules and prices." },
+  { title: "Select pads and items", text: "Pick the pads or runway, then add power, charging, lodging or meals from the same page." },
+  { title: "Send the request", text: "The site owner approves it and your booking is confirmed. You can follow it on your dashboard." },
+];
 
-function Box({ title, items, more }: { title: string; items: string[]; more?: { label: string; href: string } }) {
-  return (
-    <div className="flex flex-col rounded bg-surface-raised p-4 text-ink shadow">
-      <h3 className="flex items-center gap-2 border-b border-line pb-2 text-sm font-bold text-t23-blue dark:text-link">
-        {title}
-      </h3>
-      <ul className="mt-3 flex-1 space-y-2 text-sm">
-        {items.map((t) => (
-          <li key={t} className="flex gap-2">
-            {arrow}
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-      {more && (
-        <Link href={more.href} className="mt-3 self-end text-xs font-bold uppercase">
-          {more.label}
-        </Link>
-      )}
-    </div>
-  );
-}
-
-// "What's new" and "How it works" boxes plus two tiles, over a dark grid band as in Template 23.
+// A plain four-step guide to booking, between the welcome text and the site list.
 export default function InfoBoxes() {
   return (
-    <section aria-label="Highlights" className="bg-grid bg-t23-navy py-10">
-      <div className="mx-auto grid max-w-7xl gap-4 px-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_16rem]">
-        <Box
-          title="What's new"
-          items={[
-            "Airport zones across India are shown on the airspace map.",
-            "A booking now covers the site, the airspace and items in one request.",
-            "Site owners can publish their own website from the portal.",
-          ]}
-          more={{ label: "More", href: "/about" }}
-        />
-        <Box
-          title="How it works"
-          items={[
-            "Register your organisation and add your drone details.",
-            "Pick a site, the pads, the dates and the items you need.",
-            "The owner approves the request and the booking is confirmed.",
-          ]}
-          more={{ label: "More", href: "/how-it-works" }}
-        />
-        <div className="grid gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:grid-cols-1">
-          <Link href="/sites" className="block rounded bg-t23-charcoal p-5 text-white no-underline shadow hover:brightness-110">
-            <span className="block text-2xl font-extrabold uppercase tracking-wide text-t23-yellow">Sites</span>
-            <span className="mt-1 block text-lg">Find a test site</span>
-          </Link>
-          <Link href="/airspace" className="block rounded bg-t23-bronze p-5 text-white no-underline shadow hover:brightness-110">
-            <span className="block text-2xl font-extrabold uppercase tracking-wide">Airspace</span>
-            <span className="mt-1 block text-lg">Zones and permissions</span>
+    <section aria-labelledby="steps-heading" className="border-y border-line bg-surface-alt py-12">
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="steps-heading" className="text-2xl font-semibold text-ink">
+            How to book a site
+          </h2>
+          <Link href="/how-it-works" className="text-sm font-semibold">
+            Read the full guide
           </Link>
         </div>
+        <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.title} className="rounded border border-line bg-surface-raised p-5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gov-navy text-sm font-semibold text-white">{i + 1}</span>
+              <h3 className="mt-3 text-base font-semibold text-ink">{s.title}</h3>
+              <p className="mt-1 text-sm text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

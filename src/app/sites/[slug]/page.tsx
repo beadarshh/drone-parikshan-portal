@@ -8,7 +8,7 @@ import HostedSite from "@/components/site/HostedSite";
 import BookButton from "@/components/site/BookButton";
 import { loadSiteDetail } from "@/lib/site-detail";
 
-export const metadata: Metadata = { title: "Site" };
+export const metadata: Metadata = { title: "Testing Site" };
 
 // A site's public page. If its owner has published a website, that website is shown on its own, with the owner's
 // logo and colours. Otherwise it is the portal's page for the site, inside the website frame.

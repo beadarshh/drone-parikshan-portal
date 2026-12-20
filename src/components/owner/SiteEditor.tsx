@@ -176,7 +176,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
       if (result.ok) {
         setStatus("live");
         setServerProblems([]);
-        setMessage({ kind: "ok", text: "The site is live. Operators can now find and book it." });
+        setMessage({ kind: "ok", text: "The testing site is live. Operators can now find and book it." });
       } else {
         setServerProblems(result.problems ?? []);
         setMessage({ kind: "error", text: result.error });
@@ -190,7 +190,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
       if (result.ok) {
         setStatus("draft");
         setWebsiteLive(false);
-        setMessage({ kind: "ok", text: "The site is offline. It is a draft again." });
+        setMessage({ kind: "ok", text: "The testing site is offline. It is a draft again." });
       } else setMessage({ kind: "error", text: result.error });
     });
 

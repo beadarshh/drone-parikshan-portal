@@ -21,7 +21,7 @@ export function BasemapSwitch({ value, onChange }: { value: "street" | "satellit
   );
 }
 
-export function ZoneKey({ site = false }: { site?: boolean }) {
+export function ZoneKey({ site = false, flight = false }: { site?: boolean; flight?: boolean }) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted" aria-label="Map key">
       <li className="flex items-center gap-1.5">
@@ -39,6 +39,11 @@ export function ZoneKey({ site = false }: { site?: boolean }) {
             <span className="inline-block h-3 w-5 border-2 border-dashed border-green-700 bg-green-600/20" /> Flying area
           </li>
         </>
+      )}
+      {flight && (
+        <li className="flex items-center gap-1.5">
+          <span className="inline-block h-3 w-5 border-2 border-purple-700 bg-purple-600/25" /> Your flying area
+        </li>
       )}
     </ul>
   );

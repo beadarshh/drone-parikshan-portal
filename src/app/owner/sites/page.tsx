@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import SitesTable, { type SiteRow } from "@/components/dashboard/SitesTable";
 import { Panel, buttonClass } from "@/components/dashboard/ui";
 
-export const metadata: Metadata = { title: "My Sites" };
+export const metadata: Metadata = { title: "My Testing Sites" };
 
 export default async function OwnerSites() {
   const user = await requireUser("owner");
@@ -20,10 +20,10 @@ export default async function OwnerSites() {
   return (
     <>
       <Panel
-        title={`Sites (${sites.length})`}
+        title={`Testing sites (${sites.length})`}
         actions={
           <Link href="/owner/sites/new" className={buttonClass}>
-            Add a site
+            Add a testing site
           </Link>
         }
       >

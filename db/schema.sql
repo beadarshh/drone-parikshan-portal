@@ -37,7 +37,7 @@ drop function if exists admin_review_org(uuid, text, text);
 drop function if exists admin_users();
 drop function if exists save_site(uuid, jsonb, jsonb, jsonb, jsonb);
 drop function if exists site_problems(uuid);
-drop function if exists request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb);
+drop function if exists request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb, jsonb);
 drop function if exists site_availability(uuid, timestamptz, timestamptz, integer);
 drop function if exists site_airspaces(uuid);
 drop table if exists approvals, claims, bookings, airspaces, site_items, sites, drones, profiles, orgs cascade;
@@ -73,10 +73,13 @@ create table drones (
   id           uuid primary key default gen_random_uuid(),
   org_id       uuid not null references orgs (id) on delete cascade,
   name         text not null,
-  category     text not null check (category in ('nano', 'micro', 'small', 'medium', 'large')),
+  -- Category, sub category and class follow the UDAI drone model fields.
+  category     text not null default 'rotorcraft' check (category in ('aeroplane', 'rotorcraft', 'hybrid')),
+  sub_category text not null default 'rpas' check (sub_category in ('rpas', 'autonomous')),
+  drone_class  text not null check (drone_class in ('nano', 'micro', 'small', 'medium', 'large')),
   mtow_kg      numeric not null check (mtow_kg > 0),
   range_km     numeric not null check (range_km > 0),
-  launch_type  text not null check (launch_type in ('vtol', 'hand', 'catapult', 'runway')),
+  launch_type  text check (launch_type in ('vtol', 'hand', 'catapult', 'runway')),  -- no longer asked for
   created_at   timestamptz not null default now()
 );
 
@@ -147,6 +150,7 @@ create table bookings (
   site_id          uuid not null references sites (id) on delete cascade,
   drone_id         uuid references drones (id) on delete set null,
   period           tstzrange not null,
+  flight_area      geometry(Polygon, 4326),  -- where the operator will fly, inside the site's flying area
   status           text not null default 'draft' check (status in (
                      'draft', 'pending_approval', 'approved', 'confirmed',
                      'completed', 'rejected', 'expired', 'cancelled')),
@@ -486,7 +490,7 @@ begin
     update bookings set
       status = 'confirmed',
       payment_status = 'paid',
-      payment_ref = 'MOCK-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10)),
+      payment_ref = 'PAY-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10)),
       paid_at = now(),
       hold_expires_at = null,
       updated_at = now()
@@ -520,7 +524,7 @@ begin
   update bookings set
     status = 'confirmed',
     payment_status = 'paid',
-    payment_ref = 'MOCK-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10)),
+    payment_ref = 'PAY-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10)),
     paid_at = now(),
     hold_expires_at = null,
     updated_at = now()
@@ -892,7 +896,7 @@ $$;
 --   p_items: [{"id":"<site item>", "kind":"item"|"brought_in", "quantity":1, "placement":<GeoJSON point>?}]
 create function request_booking(
   p_site uuid, p_drone uuid, p_start timestamptz, p_end timestamptz,
-  p_altitude integer, p_pads uuid[], p_items jsonb
+  p_altitude integer, p_pads uuid[], p_items jsonb, p_flight_area jsonb default null
 ) returns jsonb
 language plpgsql security definer set search_path = public, extensions as
 $$
@@ -905,6 +909,7 @@ declare
   v_dow    integer;
   v_open   time;
   v_close  time;
+  v_area   geometry;
 begin
   if auth.uid() is null or app_role() <> 'operator' then
     return jsonb_build_object('ok', false, 'error', 'not_allowed');
@@ -929,7 +934,7 @@ begin
   if s.limits ? 'max_mtow_kg' and d.mtow_kg > (s.limits->>'max_mtow_kg')::numeric then
     return jsonb_build_object('ok', false, 'error', 'drone_too_heavy');
   end if;
-  if s.limits ? 'categories' and not (s.limits->'categories') ? d.category then
+  if s.limits ? 'categories' and not (s.limits->'categories') ? d.drone_class then
     return jsonb_build_object('ok', false, 'error', 'category_not_allowed');
   end if;
   if s.limits ? 'altitude_cap_m' and p_altitude > (s.limits->>'altitude_cap_m')::integer then
@@ -954,8 +959,23 @@ begin
     end if;
   end if;
 
-  insert into bookings (operator_org_id, requested_by, site_id, drone_id, period)
-  values (app_org(), auth.uid(), p_site, p_drone, tstzrange(p_start, p_end, '[)'))
+  -- The area the operator will fly in must lie inside the site's flying area (or its boundary).
+  if p_flight_area is not null then
+    begin
+      v_area := st_setsrid(st_geomfromgeojson(p_flight_area::text), 4326);
+    exception when others then
+      return jsonb_build_object('ok', false, 'error', 'bad_flight_area');
+    end;
+    if geometrytype(v_area) <> 'POLYGON' or not st_isvalid(v_area) then
+      return jsonb_build_object('ok', false, 'error', 'bad_flight_area');
+    end if;
+    if not st_covers(st_buffer(coalesce(s.operating_area, s.boundary)::geography, 2)::geometry, v_area) then
+      return jsonb_build_object('ok', false, 'error', 'flight_area_outside');
+    end if;
+  end if;
+
+  insert into bookings (operator_org_id, requested_by, site_id, drone_id, period, flight_area)
+  values (app_org(), auth.uid(), p_site, p_drone, tstzrange(p_start, p_end, '[)'), v_area)
   returning id into v_id;
 
   v_claims :=
@@ -986,9 +1006,9 @@ begin
 end;
 $$;
 
-revoke all on function request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb) from public, anon;
+revoke all on function request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb, jsonb) from public, anon;
 revoke all on function site_availability(uuid, timestamptz, timestamptz, integer) from public;
-grant execute on function request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb) to authenticated;
+grant execute on function request_booking(uuid, uuid, timestamptz, timestamptz, integer, uuid[], jsonb, jsonb) to authenticated;
 grant execute on function site_availability(uuid, timestamptz, timestamptz, integer) to anon, authenticated;
 grant execute on function site_airspaces(uuid) to anon, authenticated;
 

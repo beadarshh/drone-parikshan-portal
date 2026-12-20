@@ -1,4 +1,4 @@
-// The website of one test site, as its owner has set it up. It has its own header, colours and logo and none of
+// The website of one testing site, as its owner has set it up. It has its own header, colours and logo and none of
 // the portal's frame, so owners can link to it or embed it from their own website.
 import { Suspense, type CSSProperties } from "react";
 import SiteMapView from "@/components/map/SiteMapView";
@@ -93,7 +93,7 @@ export default function HostedSite({ data }: { data: SiteDetailData }) {
       <main>
         <section id="about" className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">About the site</h2>
+            <h2 className="text-2xl font-bold text-slate-900">About the testing site</h2>
             <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-700">{b.about ?? site.description}</p>
           </div>
           <dl className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-5 text-sm">
@@ -123,47 +123,49 @@ export default function HostedSite({ data }: { data: SiteDetailData }) {
         </section>
 
         <section id="facilities" className="border-y border-slate-200 bg-slate-50 py-14">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="text-2xl font-bold text-slate-900">Facilities and prices</h2>
-            <div className="mt-6 overflow-x-auto border border-slate-300 bg-white">
-              <table className="w-full min-w-[32rem] text-left text-sm">
-                <thead>
-                  <tr className="text-xs uppercase tracking-wide" style={accent}>
-                    <th className="px-4 py-2.5 font-semibold">Facility</th>
-                    <th className="px-4 py-2.5 font-semibold">Type</th>
-                    <th className="px-4 py-2.5 font-semibold">Availability</th>
-                    <th className="px-4 py-2.5 text-right font-semibold">Price</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {provided.map((i) => (
-                    <tr key={i.id} className="border-t border-slate-200">
-                      <td className="px-4 py-2.5 font-semibold text-slate-900">{i.name}</td>
-                      <td className="px-4 py-2.5 text-slate-700">{kindInfo(i.kind).label}</td>
-                      <td className="px-4 py-2.5 text-slate-700">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
-                      <td className="px-4 py-2.5 text-right text-slate-900">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div className="min-w-0">
+              <h2 className="text-2xl font-bold text-slate-900">Facilities and prices</h2>
+              <div className="mt-6 overflow-x-auto border border-slate-300 bg-white">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="text-xs uppercase tracking-wide" style={accent}>
+                      <th className="px-4 py-2.5 font-semibold">Facility</th>
+                      <th className="px-4 py-2.5 font-semibold">Availability</th>
+                      <th className="px-4 py-2.5 text-right font-semibold">Price</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {provided.map((i) => (
+                      <tr key={i.id} className="border-t border-slate-200">
+                        <td className="px-4 py-2.5">
+                          <span className="font-semibold text-slate-900">{i.name}</span>
+                          <span className="block text-xs text-slate-500">{kindInfo(i.kind).label}</span>
+                        </td>
+                        <td className="px-4 py-2.5 text-slate-700">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
+                        <td className="px-4 py-2.5 text-right text-slate-900">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {broughtIn.length > 0 && (
+                <p className="mt-6 text-sm text-slate-700">
+                  <strong>You may bring your own:</strong> {broughtIn.map((i) => kindInfo(i.kind).label).join(", ")}, in the marked zones.
+                </p>
+              )}
             </div>
-            {broughtIn.length > 0 && (
-              <p className="mt-6 text-sm text-slate-700">
-                <strong>You may bring your own:</strong> {broughtIn.map((i) => kindInfo(i.kind).label).join(", ")}, in the marked zones.
-              </p>
-            )}
-          </div>
-        </section>
-
-        <section id="map" className="mx-auto max-w-6xl px-5 py-14">
-          <h2 className="text-2xl font-bold text-slate-900">Where to find us</h2>
-          <div className="mt-6">
-            <SiteMapView
+            <div id="map" className="min-w-0 scroll-mt-20">
+              <h2 className="text-2xl font-bold text-slate-900">Where to find us</h2>
+              <div className="mt-6">
+                <SiteMapView
               boundary={cleanPolygon(geo?.boundary)}
               area={cleanPolygon(geo?.operating_area)}
               items={items.map((i) => ({ key: i.id, kind: i.kind, mode: i.mode, name: i.name, geometry: cleanGeometry(i.geometry), bad: false }))}
               zones={zonesToCollection(zoneRows)}
             />
+              </div>
+            </div>
           </div>
         </section>
 

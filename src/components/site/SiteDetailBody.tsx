@@ -87,7 +87,7 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
         {action}
 
         <section className="rounded border border-line bg-surface-raised p-5 text-sm">
-          <h2 className="text-base font-bold text-ink">About the site</h2>
+          <h2 className="text-base font-bold text-ink">About the testing site</h2>
           <dl className="mt-3 space-y-2 text-ink">
             <div>
               <dt className="text-xs uppercase tracking-wide text-muted">Owner</dt>
@@ -115,7 +115,7 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
         </section>
 
         <section className="rounded border border-line bg-surface-raised p-5 text-sm">
-          <h2 className="text-base font-bold text-ink">Airspace over the site</h2>
+          <h2 className="text-base font-bold text-ink">Airspace over the testing site</h2>
           {zoneRows.length === 0 ? (
             <p className="mt-2 text-muted">
               {zoneInfo.green.label}: {zoneInfo.green.permission}

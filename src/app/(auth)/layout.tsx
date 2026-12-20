@@ -1,13 +1,8 @@
-import MinimalBar from "@/components/shell/MinimalBar";
-
-// Login and register: no website header, just a slim bar with a way back.
+// Login and register: a full screen of their own, with no website header or footer.
 export default function AuthPagesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <MinimalBar />
-      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-        {children}
-      </main>
-    </>
+    <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      {children}
+    </main>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { categoryLabel, classLabel, subCategoryLabel } from "@/config/drone";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { DeleteDroneButton, DroneForm } from "@/components/dashboard/DroneForm";
@@ -6,12 +7,10 @@ import { EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dash
 
 export const metadata: Metadata = { title: "My Drones" };
 
-const launchLabel: Record<string, string> = { vtol: "VTOL", hand: "Hand launch", catapult: "Catapult", runway: "Runway" };
-
 export default async function DronesPage() {
   await requireUser("operator");
   const supabase = await createClient();
-  const { data } = await supabase.from("drones").select("id, name, category, mtow_kg, range_km, launch_type").order("created_at");
+  const { data } = await supabase.from("drones").select("id, name, category, sub_category, drone_class, mtow_kg, range_km").order("created_at");
   const drones = data ?? [];
 
   return (
@@ -24,9 +23,10 @@ export default async function DronesPage() {
                 <tr>
                   <th className={thClass}>Name</th>
                   <th className={thClass}>Category</th>
+                  <th className={thClass}>Sub category</th>
+                  <th className={thClass}>Class</th>
                   <th className={thClass}>Weight</th>
                   <th className={thClass}>Range</th>
-                  <th className={thClass}>Launch</th>
                   <th className={thClass}>
                     <span className="sr-only">Actions</span>
                   </th>
@@ -34,15 +34,16 @@ export default async function DronesPage() {
               </thead>
               <tbody>
                 {drones.length === 0 ? (
-                  <EmptyRow colSpan={6}>No drones yet. Add your first drone using the form.</EmptyRow>
+                  <EmptyRow colSpan={7}>No drones yet. Add your first drone using the form.</EmptyRow>
                 ) : (
                   drones.map((d) => (
                     <tr key={d.id}>
                       <td className={`${tdClass} font-semibold`}>{d.name}</td>
-                      <td className={`${tdClass} capitalize`}>{d.category}</td>
+                      <td className={tdClass}>{categoryLabel(d.category)}</td>
+                      <td className={tdClass}>{subCategoryLabel(d.sub_category)}</td>
+                      <td className={tdClass}>{classLabel(d.drone_class)}</td>
                       <td className={tdClass}>{d.mtow_kg} kg</td>
                       <td className={tdClass}>{d.range_km} km</td>
-                      <td className={tdClass}>{launchLabel[d.launch_type] ?? d.launch_type}</td>
                       <td className={`${tdClass} text-right`}>
                         <DeleteDroneButton id={d.id} name={d.name} />
                       </td>

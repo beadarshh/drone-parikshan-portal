@@ -4,9 +4,9 @@ import { useId } from "react";
 import { inputClass, primaryButton } from "@/components/auth/fields";
 import { emptyFilters, needOptions, type SiteFilterState } from "./types";
 
-export type DroneOption = { id: string; name: string; mtow_kg: number; category: string };
+export type DroneOption = { id: string; name: string; mtow_kg: number; drone_class: string };
 
-// The search boxes for the Find Sites screens. They filter as you type, so the same set can sit beside the list and
+// The search boxes for the Find Testing Sites screens. They filter as you type, so the same set can sit beside the list and
 // inside the expanded map. The drone choice appears only for operators.
 export default function SiteFilters({
   value,
@@ -23,7 +23,7 @@ export default function SiteFilters({
   const set = (patch: Partial<SiteFilterState>) => onChange({ ...value, ...patch });
 
   return (
-    <form className="space-y-5 text-sm" aria-label="Filter sites" onSubmit={(e) => e.preventDefault()}>
+    <form className="space-y-5 text-sm" aria-label="Filter testing sites" onSubmit={(e) => e.preventDefault()}>
       <div>
         <label htmlFor={`${uid}-q`} className="mb-1 block font-semibold text-ink">
           Search
@@ -68,13 +68,13 @@ export default function SiteFilters({
             <option value="">No drone selected</option>
             {drones.map((d) => (
               <option key={d.id} value={d.id}>
-                {d.name} ({d.mtow_kg} kg, {d.category})
+                {d.name} ({d.mtow_kg} kg, {d.drone_class})
               </option>
             ))}
           </select>
           <label className="mt-2 flex items-center gap-2 text-ink">
             <input type="checkbox" checked={value.onlyFit} onChange={(e) => set({ onlyFit: e.target.checked })} className="h-4 w-4 rounded border-line text-t23-blue" />
-            Only show sites that fit it
+            Only show testing sites that fit it
           </label>
         </div>
       )}

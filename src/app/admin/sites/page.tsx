@@ -5,9 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { limitsSummary, type SiteLimits } from "@/lib/fit";
 import { formatDate, formatMoney } from "@/lib/format";
 import { hoursSummary, kindInfo, type Hours } from "@/lib/site-model";
-import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
-export const metadata: Metadata = { title: "Sites" };
+export const metadata: Metadata = { title: "Testing Sites" };
 
 type One<T> = T | T[] | null;
 type SiteRow = {
@@ -44,12 +44,12 @@ export default async function AdminSites() {
   for (const i of (itemsResult.data ?? []) as ItemRow[]) itemsBySite.set(i.site_id, [...(itemsBySite.get(i.site_id) ?? []), i]);
 
   return (
-    <Panel title={`All sites (${sites.length})`}>
+    <Panel title={`All testing sites (${sites.length})`}>
       <div className="overflow-x-auto">
         <table className={`${tableClass} min-w-[70rem]`}>
           <thead>
             <tr>
-              <th className={thClass}>Site</th>
+              <th className={thClass}>Testing site</th>
               <th className={thClass}>Owner</th>
               <th className={thClass}>Status</th>
               <th className={thClass}>Website</th>
@@ -65,7 +65,7 @@ export default async function AdminSites() {
           </thead>
           <tbody>
             {sites.length === 0 ? (
-              <EmptyRow colSpan={10}>No sites have been added yet.</EmptyRow>
+              <EmptyRow colSpan={10}>No testing sites have been added yet.</EmptyRow>
             ) : (
               sites.map((s) => {
                 const items = itemsBySite.get(s.id) ?? [];
@@ -75,7 +75,7 @@ export default async function AdminSites() {
                 for (const i of items.filter((x) => x.mode === "provided" && x.kind !== "pad" && x.kind !== "runway")) extras.set(i.kind, (extras.get(i.kind) ?? 0) + i.stock);
                 const org = first(s.orgs);
                 return (
-                  <tr key={s.id}>
+                  <LinkRow key={s.id} href={`/admin/sites/${s.id}`}>
                     <td className={`${tdClass} align-top`}>
                       <Link href={`/admin/sites/${s.id}`} className="font-semibold">
                         {s.name}
@@ -128,7 +128,7 @@ export default async function AdminSites() {
                         Details
                       </Link>
                     </td>
-                  </tr>
+                  </LinkRow>
                 );
               })
             )}

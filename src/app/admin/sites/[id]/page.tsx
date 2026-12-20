@@ -9,9 +9,9 @@ import { loadOrgs, statusBadge, statusText } from "@/lib/admin-data";
 import { bookingStatusLabel, formatDateTime, formatMoney, formatRange } from "@/lib/format";
 import type { Branding } from "@/lib/branding";
 import SiteDetailBody from "@/components/site/SiteDetailBody";
-import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
-export const metadata: Metadata = { title: "Site details" };
+export const metadata: Metadata = { title: "Testing site details" };
 
 export default function AdminSiteDetail({ params }: { params: Promise<{ id: string }> }) {
   return (
@@ -62,7 +62,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-3">
-        <Panel title="Site">
+        <Panel title="Testing site">
           <dl className="space-y-3 p-5 text-sm">
             {fact("Name", site.name)}
             {fact("Address on the portal", `/sites/${site.slug}`)}
@@ -122,7 +122,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
 
       <SiteDetailBody data={data} action={null} />
 
-      <Panel title={`Bookings on this site (${bookings.length})`}>
+      <Panel title={`Bookings on this testing site (${bookings.length})`}>
         <div className="overflow-x-auto">
           <table className={`${tableClass} min-w-[48rem]`}>
             <thead>
@@ -137,10 +137,10 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
             </thead>
             <tbody>
               {bookings.length === 0 ? (
-                <EmptyRow colSpan={6}>No bookings on this site yet.</EmptyRow>
+                <EmptyRow colSpan={6}>No bookings on this testing site yet.</EmptyRow>
               ) : (
                 bookings.map((x) => (
-                  <tr key={x.id}>
+                  <LinkRow key={x.id} href={`/admin/bookings/${x.id}`}>
                     <td className={`${tdClass} font-mono text-xs`}>{x.reference_no}</td>
                     <td className={tdClass}>
                       <p>{x.snapshot?.operator ?? "-"}</p>
@@ -150,7 +150,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
                     <td className={tdClass}>{bookingStatusLabel[x.status] ?? x.status}</td>
                     <td className={tdClass}>{x.payment_status === "paid" ? "Paid" : "Unpaid"}</td>
                     <td className={tdClass}>{formatMoney(x.total)}</td>
-                  </tr>
+                  </LinkRow>
                 ))
               )}
             </tbody>

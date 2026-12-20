@@ -4,55 +4,48 @@ import { useId, useState } from "react";
 
 const tabs = [
   {
-    id: "operators",
-    label: "For operators",
+    id: "register",
+    label: "Register",
     items: [
-      "Register your organisation and add your drone details",
-      "Search for sites that fit your drone",
-      "Choose pads, dates, time and altitude",
-      "See the airspace your flight touches",
-      "Add items such as power, charging and lodging",
-      "Request a booking and track its approval",
+      "Register your organisation with its PAN and address",
+      "Verify your mobile number and email with the one-time code",
+      "Add each drone with its category, sub category and class",
+      "Update your details later from My Profile",
     ],
   },
   {
-    id: "owners",
-    label: "For site owners",
+    id: "sites",
+    label: "Choose a testing site",
     items: [
-      "Register your organisation and your site",
-      "Draw the boundary and the flying area on the map",
-      "Place pads, a runway and the items you offer",
-      "Set your open hours, limits and rules",
-      "Go live when you are ready",
-      "Approve or reject booking requests",
+      "Search by place name, state or what you need",
+      "Check a testing site against one of your drones",
+      "Open a testing site to see its map, hours, limits and prices",
+      "Compare testing sites side by side in the dashboard list",
     ],
   },
   {
-    id: "airspace",
-    label: "Airspace",
+    id: "pads",
+    label: "Pads and items",
     items: [
-      "Green zone: no permission needed",
-      "Yellow zone: permission from air traffic control",
-      "Red zone: permission from the central government and the zone owner",
-      "Zones around airports are drawn on the map",
-      "The permission each zone needs is shown before you book",
-      "Airspace is booked together with the site",
+      "Tick the pads or runway you want to use",
+      "Add items such as a genset, charging or lodging",
+      "Bring your own equipment where the testing site allows it",
+      "Mark your own flying area inside the testing site's flying area",
     ],
   },
   {
-    id: "approvals",
-    label: "Approvals",
+    id: "booking",
+    label: "Your booking",
     items: [
-      "Site owner approval for each site you book",
-      "Item approval where the owner requires it",
-      "Yellow and red zone permissions are for you to arrange before you fly",
-      "A refusal releases everything you held",
-      "Confirmation as soon as the owner approves",
+      "Send one request for everything you chose",
+      "The site owner approves or refuses it",
+      "An approved booking is confirmed straight away",
+      "Open any booking to see where and when it is",
     ],
   },
 ];
 
-// Blue panel with four tabs and an "Important information" box, as in Template 23.
+// Four short guides in tabs.
 export default function TabsSection() {
   const [active, setActive] = useState(0);
   const base = useId();
@@ -66,10 +59,13 @@ export default function TabsSection() {
   };
 
   return (
-    <section aria-label="Guides" className="mx-auto max-w-7xl px-4 py-10">
-      <div className="grid overflow-hidden rounded lg:grid-cols-[1fr_20rem]">
-        <div className="bg-t23-blue text-white">
-          <div role="tablist" aria-label="Guides" className="flex flex-wrap gap-1 bg-surface-raised px-2 pt-2">
+    <section aria-labelledby="guides-heading" className="mx-auto max-w-7xl px-4 py-12">
+      <h2 id="guides-heading" className="text-2xl font-semibold text-ink">
+        Guides
+      </h2>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <div className="rounded border border-line bg-surface-raised">
+          <div role="tablist" aria-label="Guides" className="flex flex-wrap border-b border-line">
             {tabs.map((t, i) => (
               <button
                 key={t.id}
@@ -81,10 +77,8 @@ export default function TabsSection() {
                 tabIndex={active === i ? 0 : -1}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`border border-b-0 px-4 py-2 text-xs font-bold uppercase tracking-wide ${
-                  active === i
-                    ? "border-line bg-surface-raised text-t23-blue dark:text-link"
-                    : "border-t23-charcoal bg-t23-charcoal text-white hover:bg-black"
+                className={`-mb-px border-b-2 px-5 py-3 text-sm font-semibold ${
+                  active === i ? "border-t23-blue text-t23-blue dark:text-link" : "border-transparent text-muted hover:text-ink"
                 }`}
               >
                 {t.label}
@@ -92,18 +86,11 @@ export default function TabsSection() {
             ))}
           </div>
           {tabs.map((t, i) => (
-            <div
-              key={t.id}
-              id={`${base}-panel-${i}`}
-              role="tabpanel"
-              aria-labelledby={`${base}-tab-${i}`}
-              hidden={active !== i}
-              className="p-5"
-            >
-              <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            <div key={t.id} id={`${base}-panel-${i}`} role="tabpanel" aria-labelledby={`${base}-tab-${i}`} hidden={active !== i} className="p-5">
+              <ul className="grid gap-x-8 gap-y-3 text-sm text-ink sm:grid-cols-2">
                 {t.items.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden="true">&bull;</span>
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-t23-blue" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -111,16 +98,9 @@ export default function TabsSection() {
             </div>
           ))}
         </div>
-        <aside className="flex items-start gap-3 bg-[#e8f1fa] p-5 text-sm text-black dark:bg-surface-alt dark:text-ink">
-          <svg width="34" height="34" viewBox="0 0 24 24" className="shrink-0 text-t23-blue dark:text-link" fill="currentColor" aria-hidden="true">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z" />
-          </svg>
-          <div>
-            <h3 className="font-bold">Important information</h3>
-            <p className="mt-1">
-              A booking is a request. It is confirmed as soon as the site owner approves it. Payment is a mock for now.
-            </p>
-          </div>
+        <aside className="rounded border border-line bg-surface-alt p-5 text-sm text-ink">
+          <h3 className="text-base font-semibold">Good to know</h3>
+          <p className="mt-2">A booking is a request. It is confirmed as soon as the site owner approves it.</p>
         </aside>
       </div>
     </section>

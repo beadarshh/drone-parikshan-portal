@@ -84,3 +84,5 @@ export const buttonClass =
   "inline-flex items-center justify-center gap-2 rounded bg-t23-blue px-4 py-2 text-sm font-semibold text-white no-underline transition hover:bg-t23-blue-dark disabled:cursor-not-allowed disabled:opacity-60";
 export const ghostButtonClass =
   "inline-flex items-center justify-center gap-2 rounded border border-line bg-surface-raised px-4 py-2 text-sm font-semibold text-ink no-underline transition hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-60";
+
+export { LinkRow } from "./LinkRow";

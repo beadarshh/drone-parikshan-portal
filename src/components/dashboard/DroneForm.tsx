@@ -4,9 +4,11 @@ import { useRef, useState, useTransition } from "react";
 import { addDrone, deleteDrone } from "@/app/app/actions";
 import { ErrorNote, Field, TextInput, primaryButton } from "@/components/auth/fields";
 import { inputClass } from "@/components/auth/fields";
+import { DRONE_CATEGORIES, DRONE_CLASSES, DRONE_SUB_CATEGORIES, classForWeight } from "@/config/drone";
 
 export function DroneForm() {
   const [error, setError] = useState("");
+  const [droneClass, setDroneClass] = useState("small");
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -18,9 +20,10 @@ export function DroneForm() {
       const result = await addDrone({
         name: String(f.get("name") ?? ""),
         category: String(f.get("category") ?? ""),
+        sub_category: String(f.get("sub_category") ?? ""),
+        drone_class: droneClass,
         mtow_kg: Number(f.get("mtow_kg")),
         range_km: Number(f.get("range_km")),
-        launch_type: String(f.get("launch_type") ?? ""),
       });
       if (result.ok) formRef.current?.reset();
       else setError(result.error);
@@ -33,32 +36,51 @@ export function DroneForm() {
       <Field label="Drone name" htmlFor="name" required>
         <TextInput id="name" name="name" required minLength={2} placeholder="Surveyor X4" />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Category" htmlFor="category" required>
-          <select id="category" name="category" required defaultValue="small" className={inputClass}>
-            <option value="nano">Nano</option>
-            <option value="micro">Micro</option>
-            <option value="small">Small</option>
-            <option value="medium">Medium</option>
-            <option value="large">Large</option>
-          </select>
-        </Field>
-        <Field label="Launch type" htmlFor="launch_type" required>
-          <select id="launch_type" name="launch_type" required defaultValue="vtol" className={inputClass}>
-            <option value="vtol">Vertical take-off (VTOL)</option>
-            <option value="hand">Hand launch</option>
-            <option value="catapult">Catapult</option>
-            <option value="runway">Runway</option>
-          </select>
-        </Field>
-        <Field label="Take-off weight (kg)" htmlFor="mtow_kg" required>
-          <TextInput id="mtow_kg" name="mtow_kg" type="number" step="0.1" min="0.1" required />
-        </Field>
-        <Field label="Range (km)" htmlFor="range_km" required>
-          <TextInput id="range_km" name="range_km" type="number" step="0.1" min="0.1" required />
-        </Field>
-      </div>
-      <button type="submit" className={primaryButton} disabled={pending}>
+      <Field label="Category" htmlFor="category" required>
+        <select id="category" name="category" required defaultValue="rotorcraft" className={inputClass}>
+          {DRONE_CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label} ({c.hint})
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Sub category" htmlFor="sub_category" required>
+        <select id="sub_category" name="sub_category" required defaultValue="rpas" className={inputClass}>
+          {DRONE_SUB_CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label} ({c.hint})
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Class" htmlFor="drone_class" required hint="Chosen from the weight below. Change it if your drone is registered differently.">
+        <select id="drone_class" required value={droneClass} onChange={(e) => setDroneClass(e.target.value)} className={inputClass}>
+          {DRONE_CLASSES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label} ({c.hint})
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Take-off weight (kg)" htmlFor="mtow_kg" required>
+        <TextInput
+          id="mtow_kg"
+          name="mtow_kg"
+          type="number"
+          step="0.01"
+          min="0.01"
+          required
+          onChange={(e) => {
+            const kg = Number(e.target.value);
+            if (kg > 0) setDroneClass(classForWeight(kg));
+          }}
+        />
+      </Field>
+      <Field label="Range (km)" htmlFor="range_km" required>
+        <TextInput id="range_km" name="range_km" type="number" step="0.1" min="0.1" required />
+      </Field>
+      <button type="submit" className={`${primaryButton} w-full`} disabled={pending}>
         {pending ? "Saving..." : "Add drone"}
       </button>
     </form>

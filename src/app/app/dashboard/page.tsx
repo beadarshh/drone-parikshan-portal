@@ -4,7 +4,7 @@ import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaPlane, FaCheck } fro
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingStatusLabel, formatMoney, formatRange } from "@/lib/format";
-import { Badge, EmptyRow, Panel, PageHeader, StatCard, buttonClass, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { Badge, EmptyRow, Panel, PageHeader, StatCard, buttonClass, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
 export const metadata: Metadata = { title: "Operator Dashboard" };
 
@@ -35,7 +35,7 @@ export default async function OperatorDashboard() {
         actions={
           <>
             <Link href="/app/sites" className={buttonClass}>
-              Find a test site
+              Find a testing site
             </Link>
           </>
         }
@@ -55,7 +55,7 @@ export default async function OperatorDashboard() {
               <thead>
                 <tr>
                   <th className={thClass}>Reference</th>
-                  <th className={thClass}>Site</th>
+                  <th className={thClass}>Testing site</th>
                   <th className={thClass}>When</th>
                   <th className={thClass}>Status</th>
                   <th className={thClass}>Total</th>
@@ -63,10 +63,10 @@ export default async function OperatorDashboard() {
               </thead>
               <tbody>
                 {rows.length === 0 ? (
-                  <EmptyRow colSpan={5}>No bookings yet. Find a test site to make your first request.</EmptyRow>
+                  <EmptyRow colSpan={5}>No bookings yet. Find a testing site to make your first request.</EmptyRow>
                 ) : (
                   rows.map((b) => (
-                    <tr key={b.id}>
+                    <LinkRow key={b.id} href={`/app/bookings/${b.id}`}>
                       <td className={`${tdClass} font-mono text-xs`}>{b.reference_no}</td>
                       <td className={tdClass}>{(Array.isArray(b.sites) ? b.sites[0] : b.sites)?.name ?? "-"}</td>
                       <td className={tdClass}>{formatRange(b.period as string)}</td>
@@ -76,7 +76,7 @@ export default async function OperatorDashboard() {
                         </Badge>
                       </td>
                       <td className={tdClass}>{formatMoney(b.total)}</td>
-                    </tr>
+                    </LinkRow>
                   ))
                 )}
               </tbody>
@@ -94,16 +94,16 @@ export default async function OperatorDashboard() {
                 <Link href="/app/drones" className="font-semibold">
                   Add your drone details
                 </Link>
-                <span className="block text-xs text-muted">Category, weight, range and launch type decide which sites fit.</span>
+                <span className="block text-xs text-muted">Category, weight, range and launch type decide which testing sites fit.</span>
               </span>
             </li>
             <li className="flex gap-3">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-alt text-xs font-bold text-muted">2</span>
               <span>
                 <Link href="/app/sites" className="font-semibold">
-                  Find a test site
+                  Find a testing site
                 </Link>
-                <span className="block text-xs text-muted">Browse sites on the map and check their items and airspace.</span>
+                <span className="block text-xs text-muted">Browse testing sites on the map and check their items and airspace.</span>
               </span>
             </li>
             <li className="flex gap-3">

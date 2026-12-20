@@ -1,7 +1,7 @@
 // Whether a drone suits a site, from the drone's own details and the limits the owner set.
 // A site that does not fit is hidden from the drone's owner, with the reasons kept so they can be shown.
 
-export type DroneDetails = { category: string; mtow_kg: number; range_km: number; launch_type: string };
+export type DroneDetails = { category: string; sub_category?: string; drone_class: string; mtow_kg: number; range_km: number };
 export type SiteLimits = {
   max_mtow_kg?: number;
   categories?: string[];
@@ -16,13 +16,13 @@ export function droneFit(drone: DroneDetails, limits: SiteLimits | null | undefi
   const reasons: string[] = [];
   const l = limits ?? {};
   if (l.max_mtow_kg != null && Number(drone.mtow_kg) > Number(l.max_mtow_kg)) {
-    reasons.push(`The drone weighs ${drone.mtow_kg} kg; the site accepts up to ${l.max_mtow_kg} kg.`);
+    reasons.push(`The drone weighs ${drone.mtow_kg} kg; the testing site accepts up to ${l.max_mtow_kg} kg.`);
   }
-  if (l.categories && l.categories.length > 0 && !l.categories.includes(drone.category)) {
-    reasons.push(`The site does not accept ${drone.category} drones.`);
+  if (l.categories && l.categories.length > 0 && !l.categories.includes(drone.drone_class)) {
+    reasons.push(`The testing site does not accept ${drone.drone_class} class drones.`);
   }
-  if (drone.launch_type === "runway" && !siteKinds.includes("runway")) {
-    reasons.push("The drone needs a runway to launch, and the site has none.");
+  if (drone.category === "aeroplane" && !siteKinds.includes("runway")) {
+    reasons.push("A fixed-wing aeroplane needs a runway, and the testing site has none.");
   }
   return { fits: reasons.length === 0, reasons };
 }

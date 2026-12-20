@@ -12,14 +12,14 @@ export default async function BookButton({ slug, className = bookButtonClass, st
   if (user?.role === "operator") {
     return (
       <Link href={`/app/book?site=${slug}`} className={className} style={style}>
-        Book this site
+        Book this testing site
       </Link>
     );
   }
   if (!user) {
     return (
       <Link href={`/login?next=${encodeURIComponent(`/app/book?site=${slug}`)}`} className={className} style={style}>
-        Log in to book this site
+        Log in to book this testing site
       </Link>
     );
   }

@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { loadOrgs } from "@/lib/admin-data";
 import { formatDate } from "@/lib/format";
-import { EmptyRow, Panel, StatCard, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
+import { EmptyRow, Panel, StatCard, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 import OrgReviewActions from "@/components/admin/OrgReviewActions";
 
 export const metadata: Metadata = { title: "Admin Overview" };
@@ -29,12 +29,12 @@ export default async function AdminOverview() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard label="Organisations" value={orgs.length} icon={<FaBuilding />} />
         <StatCard label="Waiting for approval" value={pending.length} icon={<FaHourglassHalf />} />
-        <StatCard label="Sites (all)" value={sites} icon={<FaMapMarkedAlt />} />
-        <StatCard label="Live sites" value={liveSites} icon={<FaCheckCircle />} />
+        <StatCard label="Testing sites (all)" value={sites} icon={<FaMapMarkedAlt />} />
+        <StatCard label="Live testing sites" value={liveSites} icon={<FaCheckCircle />} />
         <StatCard label="Live websites" value={websites} icon={<FaGlobe />} />
       </div>
       <p className="mt-3 text-sm text-muted">
-        {bookings} booking{bookings === 1 ? "" : "s"} so far. See <Link href="/admin/organisations">Organisations</Link>, <Link href="/admin/sites">Sites</Link> and{" "}
+        {bookings} booking{bookings === 1 ? "" : "s"} so far. See <Link href="/admin/organisations">Organisations</Link>, <Link href="/admin/sites">Testing sites</Link> and{" "}
         <Link href="/admin/bookings">Bookings</Link> for everything in detail.
       </p>
 
@@ -57,7 +57,7 @@ export default async function AdminOverview() {
                   <EmptyRow colSpan={6}>No new owners are waiting. Newly registered site owners will appear here.</EmptyRow>
                 ) : (
                   pending.map((o) => (
-                    <tr key={o.id}>
+                    <LinkRow key={o.id} href={`/admin/organisations/${o.id}`}>
                       <td className={`${tdClass} align-top font-semibold`}>{o.name}</td>
                       <td className={`${tdClass} align-top font-mono text-xs`}>
                         <p>{o.pan ?? "-"}</p>
@@ -79,7 +79,7 @@ export default async function AdminOverview() {
                       <td className={`${tdClass} align-top`}>
                         <OrgReviewActions orgId={o.id} status={o.status} />
                       </td>
-                    </tr>
+                    </LinkRow>
                   ))
                 )}
               </tbody>

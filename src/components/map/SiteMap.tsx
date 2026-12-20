@@ -14,7 +14,7 @@ import { boundsOf, kindInfo, ITEM_KINDS, type ItemGeometry, type PolygonGeometry
 
 export type DrawTool = {
   id: string;
-  target: "boundary" | "area" | "item";
+  target: "boundary" | "area" | "item" | "flight";
   itemKey?: string;
   shape: "polygon" | "rectangle" | "point";
   label: string;
@@ -27,6 +27,8 @@ export type MapItem = {
   name: string;
   geometry: ItemGeometry | null;
   bad: boolean;
+  /** Drawn larger, for the things a booking has chosen. */
+  chosen?: boolean;
 };
 
 export type MapTarget = { lng: number; lat: number; zoom: number; stamp: number };
@@ -38,6 +40,8 @@ export type MapPoint = { id: string; lng: number; lat: number; name: string };
 type Props = {
   boundary: PolygonGeometry | null;
   area: PolygonGeometry | null;
+  /** The part of the flying area an operator has marked for a booking. */
+  flightArea?: PolygonGeometry | null;
   items: MapItem[];
   tool?: DrawTool | null;
   onFinish?: (tool: DrawTool, geometry: PolygonGeometry | Point) => void;
@@ -157,12 +161,13 @@ export default function SiteMap(props: Props) {
     });
     (map.getSource("site-boundary") as GeoJSONSource).setData(one(p.boundary));
     (map.getSource("site-area") as GeoJSONSource).setData(one(p.area));
+    (map.getSource("flight-area") as GeoJSONSource).setData(one(p.flightArea ?? null));
 
     const features: Feature[] = p.items
       .filter((i) => i.geometry)
       .map((i) => ({
         type: "Feature",
-        properties: { key: i.key, kind: i.kind, mode: i.mode, name: i.name, bad: i.bad, selected: i.key === p.selectedKey },
+        properties: { key: i.key, kind: i.kind, mode: i.mode, name: i.name, bad: i.bad, selected: i.key === p.selectedKey || Boolean(i.chosen) },
         geometry: i.geometry!,
       }));
     (map.getSource("site-items") as GeoJSONSource).setData({ type: "FeatureCollection", features });
@@ -198,6 +203,7 @@ export default function SiteMap(props: Props) {
     map.addSource("site-points", { type: "geojson", data: EMPTY });
     map.addSource("site-boundary", { type: "geojson", data: EMPTY });
     map.addSource("site-area", { type: "geojson", data: EMPTY });
+    map.addSource("flight-area", { type: "geojson", data: EMPTY });
     map.addSource("site-items", { type: "geojson", data: EMPTY });
     map.addSource("site-draft", { type: "geojson", data: EMPTY });
 
@@ -210,6 +216,9 @@ export default function SiteMap(props: Props) {
     map.addLayer({ id: "boundary-line", type: "line", source: "site-boundary", paint: { "line-color": "#0262af", "line-width": 3 } });
     map.addLayer({ id: "area-fill", type: "fill", source: "site-area", paint: { "fill-color": "#16a34a", "fill-opacity": 0.18 } });
     map.addLayer({ id: "area-line", type: "line", source: "site-area", paint: { "line-color": "#15803d", "line-width": 2.5, "line-dasharray": [2, 1.5] } });
+
+    map.addLayer({ id: "flight-fill", type: "fill", source: "flight-area", paint: { "fill-color": "#9333ea", "fill-opacity": 0.22 } });
+    map.addLayer({ id: "flight-line", type: "line", source: "flight-area", paint: { "line-color": "#7e22ce", "line-width": 3 } });
 
     map.addLayer({
       id: "items-fill",
@@ -404,7 +413,7 @@ export default function SiteMap(props: Props) {
   // Re-draw whenever the data changes.
   useEffect(() => {
     syncData();
-  }, [props.boundary, props.area, props.items, props.selectedKey, props.tool, props.zones, props.points, syncData]);
+  }, [props.boundary, props.area, props.flightArea, props.items, props.selectedKey, props.tool, props.zones, props.points, syncData]);
 
   // A new tool starts with an empty drawing.
   useEffect(() => {
@@ -421,19 +430,28 @@ export default function SiteMap(props: Props) {
     map.setStyle(STYLES[props.basemap], { diff: false });
   }, [props.basemap]);
 
-  // Show the whole site (or fly to a searched place).
-  useEffect(() => {
+  // Show the whole site, or all the sites on the map, or India when there is nothing to show.
+  const recenter = useCallback((animate: boolean) => {
     const map = mapRef.current;
     if (!map) return;
     const { boundary: b, points } = propsRef.current;
+    const duration = animate ? 600 : 0;
     if (b) {
-      map.fitBounds(boundsOf(b), { padding: 70, maxZoom: 17, duration: 0 });
+      map.fitBounds(boundsOf(b), { padding: 70, maxZoom: 17, duration });
     } else if (points && points.length > 0) {
       const lngs = points.map((pt) => pt.lng);
       const lats = points.map((pt) => pt.lat);
-      map.fitBounds([Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)], { padding: 60, maxZoom: 9, duration: 0 });
+      map.fitBounds([Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)], { padding: 60, maxZoom: 9, duration });
+    } else {
+      map.fitBounds(INDIA_VIEW, { padding: 10, duration });
     }
-  }, [props.fitStamp, props.points?.length]);
+  }, []);
+
+  useEffect(() => {
+    // Only fit when there is something to fit; an empty map keeps the view of India it started with.
+    const { boundary: b, points } = propsRef.current;
+    if (b || (points && points.length > 0)) recenter(false);
+  }, [props.fitStamp, props.points?.length, recenter]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -468,13 +486,27 @@ export default function SiteMap(props: Props) {
     <div className="relative h-full min-h-[24rem] w-full overflow-hidden rounded">
       {/* MapLibre makes this element position: relative, so it needs a real height of its own. */}
       <div ref={containerRef} className="h-full min-h-[24rem] w-full" />
+      <button
+        type="button"
+        onClick={() => recenter(true)}
+        aria-label="Recenter the map on the site"
+        title="Recenter"
+        className="absolute right-[10px] top-[78px] z-10 flex h-[29px] w-[29px] items-center justify-center rounded bg-white text-gray-800 shadow hover:bg-gray-100"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </svg>
+      </button>
+      <div className="absolute right-[3.1rem] top-[10px] z-10 flex gap-2">
       {frame && (
         <button
           type="button"
           onClick={frame.toggle}
           aria-label={frame.expanded ? "Close the full window map" : "Expand the map to the full window"}
           title={frame.expanded ? "Close" : "Expand"}
-          className="absolute right-[3.1rem] top-[10px] z-10 flex h-[29px] items-center gap-1.5 rounded bg-white px-2.5 text-xs font-bold text-gray-900 shadow hover:bg-gray-100"
+          className="flex h-[29px] items-center gap-1.5 rounded bg-white px-2.5 text-xs font-bold text-gray-900 shadow hover:bg-gray-100"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             {frame.expanded ? <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" /> : <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />}
@@ -482,6 +514,7 @@ export default function SiteMap(props: Props) {
           {frame.expanded ? "Close" : "Expand"}
         </button>
       )}
+      </div>
       {tool && (
         <div className="absolute left-3 top-3 z-10 max-w-[calc(100%-5rem)] rounded bg-white/95 p-3 text-xs text-gray-900 shadow-lg">
           <p className="font-bold">{tool.label}</p>

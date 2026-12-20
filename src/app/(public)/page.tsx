@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Hero from "@/components/home/Hero";
 import Welcome from "@/components/home/Welcome";
 import InfoBoxes from "@/components/home/InfoBoxes";
@@ -11,7 +12,9 @@ export default function Home() {
       <Welcome />
       <InfoBoxes />
       <TabsSection />
-      <FeaturedSites />
+      <Suspense fallback={null}>
+        <FeaturedSites />
+      </Suspense>
     </>
   );
 }

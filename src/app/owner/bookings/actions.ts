@@ -22,7 +22,7 @@ export async function decideRequest(approvalId: string, decision: "approved" | "
   if (error || !data) return { ok: false, error: "That could not be saved right now. Please try again." };
   if (!data.ok) return { ok: false, error: bookingErrorMessage(data.error) };
 
-  revalidatePath("/owner/bookings");
+  revalidatePath("/owner/bookings", "layout");
   revalidatePath("/owner/dashboard");
   return { ok: true };
 }

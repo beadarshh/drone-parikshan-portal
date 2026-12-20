@@ -19,25 +19,25 @@ const slides: Slide[] = [
     image: "/images/hero.jpg",
     alt: "A large drone and clouds against a blue sky",
     position: "object-[center_40%]",
-    title: "Book drone test sites and airspace together",
-    text: "One request reserves the ground site, the airspace above it and the items you need, so nothing is sold twice.",
-    cta: { label: "Find a Test Site", href: "/sites" },
+    title: "Book a drone testing site for your next flight",
+    text: "Choose a testing site, the date and time, and send one booking request. The site owner approves it and your booking is confirmed.",
+    cta: { label: "Find a testing site", href: "/sites" },
   },
   {
     image: "/images/hero-2.jpg",
     alt: "A drone flying in a clear blue sky",
     position: "object-right",
-    title: "Own a test site? List it and go live",
-    text: "Draw your site on the map, add pads, power and lodging, set your rules and start receiving booking requests.",
-    cta: { label: "Register as a Site Owner", href: "/register" },
+    title: "Select the pads and items you need",
+    text: "See each testing site on a map, then pick its pads and runway, and add power, charging, lodging or meals in the same request.",
+    cta: { label: "Browse testing sites", href: "/sites" },
   },
   {
     image: "/images/hero-3.jpg",
     alt: "A fixed-wing drone close up against clouds",
     position: "object-right",
-    title: "See the airspace before you fly",
-    text: "Red and yellow zones around airports are drawn on the map, with the permission each one needs.",
-    cta: { label: "Open the Airspace Map", href: "/airspace" },
+    title: "Register your organisation to start booking",
+    text: "Create an operator account, add your drones and book your first testing site in a few steps.",
+    cta: { label: "Register", href: "/register" },
   },
 ];
 
@@ -65,7 +65,7 @@ export default function Hero() {
 
   return (
     <section aria-roledescription="carousel" aria-label="Highlights" className="relative w-full overflow-hidden bg-slate-900">
-      <h1 className="sr-only">Drone Parikshan Portal: book drone test sites and airspace in one place</h1>
+      <h1 className="sr-only">Drone Parikshan Portal: book drone testing sites online</h1>
 
       <div className="relative h-[340px] w-full md:h-[460px]" aria-live={playing ? "off" : "polite"}>
         {slides.map((s, i) => (
@@ -88,11 +88,11 @@ export default function Hero() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-gov-navy/90 via-gov-navy/55 to-transparent" />
             <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-14 pb-24 text-white">
-              <h2 className="max-w-2xl text-3xl font-extrabold leading-tight drop-shadow md:text-5xl">{s.title}</h2>
-              <p className="mt-4 max-w-xl text-base font-medium text-blue-50 md:text-lg">{s.text}</p>
+              <h2 className="max-w-2xl text-3xl font-semibold leading-tight md:text-4xl">{s.title}</h2>
+              <p className="mt-4 max-w-xl text-base font-normal text-blue-50 md:text-lg">{s.text}</p>
               <Link
                 href={s.cta.href}
-                className="mt-6 inline-block w-fit rounded-lg bg-white px-8 py-3 text-base font-bold text-gov-navy no-underline shadow-md transition hover:bg-gray-100"
+                className="mt-6 inline-block w-fit rounded bg-white px-7 py-3 text-base font-semibold text-gov-navy no-underline transition hover:bg-gray-100"
               >
                 {s.cta.label}
               </Link>

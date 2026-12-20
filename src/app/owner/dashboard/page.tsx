@@ -35,20 +35,20 @@ export default async function OwnerDashboard() {
         description={`Welcome, ${user.name.split(" ")[0]}`}
         actions={
           <Link href="/owner/sites/new" className={buttonClass}>
-            Add a site
+            Add a testing site
           </Link>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="My sites" value={sites.length} icon={<FaMapMarkedAlt />} tone="blue" />
-        <StatCard label="Live sites" value={live} icon={<FaToggleOn />} tone="green" />
+        <StatCard label="My testing sites" value={sites.length} icon={<FaMapMarkedAlt />} tone="blue" />
+        <StatCard label="Live testing sites" value={live} icon={<FaToggleOn />} tone="green" />
         <StatCard label="Published websites" value={websites} icon={<FaGlobe />} tone="violet" />
         <StatCard label="Pending requests" value={pendingResult.count ?? 0} icon={<FaInbox />} tone="amber" />
       </div>
 
       <div className="mt-8">
-        <Panel title="My sites" actions={<Link href="/owner/sites" className="text-xs font-semibold">View all</Link>}>
+        <Panel title="My testing sites" actions={<Link href="/owner/sites" className="text-xs font-semibold">View all</Link>}>
           <SitesTable sites={sites.slice(0, 6)} />
         </Panel>
       </div>

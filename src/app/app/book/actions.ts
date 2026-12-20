@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import type { Point } from "geojson";
+import type { Point, Polygon } from "geojson";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingErrorMessage } from "@/lib/booking-errors";
@@ -40,6 +40,7 @@ export type BookingInput = {
   end: string;
   altitude: number;
   pads: string[];
+  flightArea?: Polygon | null;
   items: { id: string; kind: "item" | "brought_in"; quantity: number; placement?: Point | null }[];
 };
 
@@ -54,6 +55,7 @@ export async function requestBooking(input: BookingInput): Promise<{ ok: false; 
     p_end: input.end,
     p_altitude: Math.round(Number(input.altitude) || 0),
     p_pads: input.pads,
+    p_flight_area: input.flightArea ?? null,
     p_items: input.items
       .filter((i) => i.quantity > 0)
       .map((i) => ({ id: i.id, kind: i.kind, quantity: Math.round(i.quantity), placement: i.placement ?? null })),

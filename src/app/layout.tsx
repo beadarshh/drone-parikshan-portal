@@ -19,7 +19,7 @@ const devanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description:
-    "Book drone test sites, the airspace above them and the items you need in a single request.",
+    "Find a drone testing site and book its pads, runway and items in a single request.",
 };
 
 // The page frame (top bar, header, menu) lives in each route group's own layout:

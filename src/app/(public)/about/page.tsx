@@ -5,22 +5,22 @@ export const metadata: Metadata = { title: "About Us" };
 
 const sections = [
   {
-    heading: "One booking for the site and the airspace",
+    heading: "What the portal does",
     body: [
-      "Testing a drone needs ground and sky at the same time: a pad or runway to launch from, and the airspace above it. The Drone Parikshan Portal sells both in a single booking, so an operator never holds a site that has no clear airspace, or the other way round.",
-      "Pads, airspace blocks and items such as gensets or rooms are reserved together in one step. If any of them is taken, nothing is reserved and the portal offers the nearest free alternatives.",
+      "The Drone Parikshan Portal lets drone operators find a testing site and book it online. Each testing site shows its map, its pads or runway, what it offers and what it costs, so you know what you are booking before you ask.",
+      "One booking request covers the pads, the runway and the items you choose, such as power, charging, lodging and meals. If any part is already taken, nothing is reserved and you are told what to change.",
     ],
   },
   {
-    heading: "For site owners",
+    heading: "Who it is for",
     body: [
-      "Owners draw their site on a map, place pads and a runway, and list what they provide, such as power, charging, lodging, meals and fuel. They set their own limits and rules, and decide what operators may bring in. The portal never offers an item or a flight type that the owner's setup does not allow.",
+      "Operators and organisations that need a place to test or fly a drone. You register your organisation, add your drones and book the testing sites that suit them.",
     ],
   },
   {
-    heading: "For operators",
+    heading: "How a booking is confirmed",
     body: [
-      "Operators register their organisation and drone details, search for sites that fit, and send one request that covers the site, the airspace and the items. The portal shows which airspace zones the flight touches and which permissions they need.",
+      "You send a request for a date and time. The site owner reviews it and approves or refuses it. An approved booking is confirmed straight away, and you can open it at any time to see where and when it is.",
     ],
   },
 ];
@@ -29,7 +29,7 @@ export default function AboutPage() {
   return (
     <InnerPage
       title="About Us"
-      intro="The Drone Parikshan Portal is a booking engine for drone test sites and the airspace above them."
+      intro="The Drone Parikshan Portal is where drone operators find and book testing sites."
     >
       <div className="space-y-8">
         {sections.map((s) => (
