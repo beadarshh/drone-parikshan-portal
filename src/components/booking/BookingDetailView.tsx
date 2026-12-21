@@ -52,6 +52,7 @@ export default function BookingDetailView({ data, children }: { data: BookingDet
             {fact("State", site?.state)}
             {fact("Site owner", owner)}
             {fact("Operator", operatorOrg?.name ?? snapshot.operator)}
+            {fact("Filed on", formatDateTime(booking.created_at))}
             <div className="sm:col-span-2">{fact("When", formatRange(booking.period as string))}</div>
             {fact("Highest altitude", altitude ? `${altitude} m` : null)}
             {fact("Flying area", data.flightArea ? "Marked by the operator (purple on the map)" : "The whole flying area of the testing site")}

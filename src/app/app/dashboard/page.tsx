@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaPlane } from "react-icons/fa";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { bookingStatusLabel, formatMoney, formatRange } from "@/lib/format";
+import { bookingStatusLabel, formatDateTime, formatMoney, formatRange } from "@/lib/format";
 import { Badge, EmptyRow, Panel, PageHeader, StatCard, buttonClass, tableClass, tdClass, thClass, LinkRow } from "@/components/dashboard/ui";
 
 export const metadata: Metadata = { title: "Operator Dashboard" };
@@ -21,7 +21,7 @@ export default async function OperatorDashboard() {
     count(supabase.from("drones").select("id", { count: "exact", head: true })),
     supabase
       .from("bookings")
-      .select("id, reference_no, period, status, total, sites(name)")
+      .select("id, reference_no, period, status, total, created_at, sites(name)")
       .order("created_at", { ascending: false })
       .limit(5),
   ]);
@@ -57,19 +57,21 @@ export default async function OperatorDashboard() {
                   <th className={thClass}>Reference</th>
                   <th className={thClass}>Testing site</th>
                   <th className={thClass}>When</th>
+                  <th className={thClass}>Filed on</th>
                   <th className={thClass}>Status</th>
                   <th className={thClass}>Total</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.length === 0 ? (
-                  <EmptyRow colSpan={5}>No bookings yet. Find a testing site to make your first request.</EmptyRow>
+                  <EmptyRow colSpan={6}>No bookings yet. Find a testing site to make your first request.</EmptyRow>
                 ) : (
                   rows.map((b) => (
                     <LinkRow key={b.id} href={`/app/bookings/${b.id}`}>
                       <td className={`${tdClass} font-mono text-xs`}>{b.reference_no}</td>
                       <td className={tdClass}>{(Array.isArray(b.sites) ? b.sites[0] : b.sites)?.name ?? "-"}</td>
                       <td className={tdClass}>{formatRange(b.period as string)}</td>
+                      <td className={`${tdClass} text-xs`}>{formatDateTime(b.created_at)}</td>
                       <td className={tdClass}>
                         <Badge tone={b.status === "confirmed" ? "confirmed" : b.status === "rejected" ? "rejected" : "pending"}>
                           {bookingStatusLabel[b.status] ?? b.status}

@@ -47,7 +47,7 @@ export default async function AdminBookings() {
               <th className={thClass}>Status</th>
               <th className={thClass}>Payment</th>
               <th className={thClass}>Total</th>
-              <th className={thClass}>Requested</th>
+              <th className={thClass}>Filed on</th>
             </tr>
           </thead>
           <tbody>

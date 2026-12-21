@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { bookingStatusLabel, formatDate, formatMoney, formatRange } from "@/lib/format";
+import { bookingStatusLabel, formatDateTime, formatMoney, formatRange } from "@/lib/format";
 import { Badge, EmptyRow, LinkRow, Panel, tableClass, tdClass, thClass } from "@/components/dashboard/ui";
 import RequestActions from "@/components/owner/RequestActions";
 
@@ -43,7 +43,7 @@ export default async function OwnerRequests() {
       .order("created_at"),
     supabase
       .from("bookings")
-      .select("id, reference_no, period, status, total, payment_status, snapshot, sites(name)")
+      .select("id, reference_no, period, status, total, payment_status, created_at, snapshot, sites(name)")
       .neq("status", "draft")
       .order("created_at", { ascending: false }),
   ]);
@@ -54,6 +54,7 @@ export default async function OwnerRequests() {
     status: string;
     total: number;
     payment_status: string;
+    created_at: string;
     snapshot: { operator?: string; drone?: { name?: string } } | null;
     sites: One<{ name: string }>;
   }[];
@@ -100,7 +101,7 @@ export default async function OwnerRequests() {
                   <th className={thClass}>Operator and drone</th>
                   <th className={thClass}>When</th>
                   <th className={thClass}>Total</th>
-                  <th className={thClass}>Received</th>
+                  <th className={thClass}>Filed on</th>
                   <th className={thClass}>Decision</th>
                 </tr>
               </thead>
@@ -123,7 +124,7 @@ export default async function OwnerRequests() {
                       </td>
                       <td className={`${tdClass} align-top`}>{formatRange(b?.period)}</td>
                       <td className={`${tdClass} align-top`}>{formatMoney(b?.total)}</td>
-                      <td className={`${tdClass} align-top`}>{formatDate(r.created_at)}</td>
+                      <td className={`${tdClass} align-top`}>{formatDateTime(r.created_at)}</td>
                       <td className={`${tdClass} align-top`}>
                         <RequestActions approvalId={r.id} />
                       </td>
@@ -146,6 +147,7 @@ export default async function OwnerRequests() {
                   <th className={thClass}>Testing site</th>
                   <th className={thClass}>Operator and drone</th>
                   <th className={thClass}>When</th>
+                  <th className={thClass}>Filed on</th>
                   <th className={thClass}>Status</th>
                   <th className={thClass}>Payment</th>
                   <th className={thClass}>Total</th>
@@ -153,7 +155,7 @@ export default async function OwnerRequests() {
               </thead>
               <tbody>
                 {all.length === 0 ? (
-                  <EmptyRow colSpan={7}>No bookings yet. Requests for your live testing sites will appear here.</EmptyRow>
+                  <EmptyRow colSpan={8}>No bookings yet. Requests for your live testing sites will appear here.</EmptyRow>
                 ) : (
                   all.map((b) => (
                     <LinkRow key={b.id} href={`/owner/bookings/${b.id}`}>
@@ -164,6 +166,7 @@ export default async function OwnerRequests() {
                         <p className="text-xs text-muted">{b.snapshot?.drone?.name ?? "-"}</p>
                       </td>
                       <td className={tdClass}>{formatRange(b.period)}</td>
+                      <td className={`${tdClass} text-xs`}>{formatDateTime(b.created_at)}</td>
                       <td className={tdClass}>
                         <Badge tone={statusFor(b).tone}>{statusFor(b).label}</Badge>
                         {statusFor(b).detail && <p className="mt-1 text-xs text-muted">{statusFor(b).detail}</p>}
