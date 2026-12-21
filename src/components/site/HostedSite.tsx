@@ -36,6 +36,14 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
   // links read these variables, so the booking button and the map controls follow the site's colour scheme.
   const theme = {
     colorScheme: "light",
+    // The portal's light palette, so the text, borders and panels match the public pages even if the portal is in dark mode.
+    "--surface": "#ffffff",
+    "--surface-alt": "#f3f6f9",
+    "--surface-raised": "#ffffff",
+    "--text": "#212020",
+    "--text-muted": "#555b61",
+    "--border": "#d6dde4",
+    "--heading": "#003366",
     "--color-t23-blue": colour,
     "--color-t23-blue-dark": shade(colour, 0.2),
     "--color-accent": colour,
@@ -46,30 +54,30 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
   const address = formatAddress(cleanAddress(site.address), site.state);
 
   return (
-    <div className="min-h-screen scroll-smooth bg-white text-base text-slate-800" style={theme}>
+    <div className="min-h-screen scroll-smooth bg-white text-base text-ink" style={theme}>
       <title>{`${site.name} | ${site.owner_name}`}</title>
 
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-3">
           <a href="#top" className="flex items-center gap-3 no-underline">
             {b.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={b.logo} alt={`${site.owner_name} logo`} className="h-10 w-auto max-w-[9rem] object-contain" />
+              <img src={b.logo} alt={`${site.owner_name} logo`} className="h-14 w-auto max-w-[14rem] object-contain" />
             ) : (
-              <span className="flex h-10 w-10 items-center justify-center rounded-full text-base font-bold" style={accent}>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-bold" style={accent}>
                 {initials(site.owner_name)}
               </span>
             )}
             <span className="leading-tight">
-              <span className="block text-base font-bold text-slate-900">{site.name}</span>
-              <span className="block text-sm text-slate-500">{site.owner_name}</span>
+              <span className="block text-base font-bold text-ink">{site.name}</span>
+              <span className="block text-sm text-muted">{site.owner_name}</span>
             </span>
           </a>
           <nav aria-label="Website" className="flex flex-wrap items-center gap-x-6 gap-y-1 text-base font-semibold">
-            <a href="#about" className="text-slate-700 no-underline hover:underline">About</a>
-            <a href="#facilities" className="text-slate-700 no-underline hover:underline">Facilities</a>
-            <a href="#map" className="text-slate-700 no-underline hover:underline">Map</a>
-            <a href="#contact" className="text-slate-700 no-underline hover:underline">Contact</a>
+            <a href="#about" className="text-ink no-underline hover:underline">About</a>
+            <a href="#facilities" className="text-ink no-underline hover:underline">Facilities</a>
+            <a href="#map" className="text-ink no-underline hover:underline">Map</a>
+            <a href="#contact" className="text-ink no-underline hover:underline">Contact</a>
             <Suspense fallback={null}>
               <BookButton slug={site.slug} className="rounded px-4 py-2 text-base font-bold no-underline shadow" style={accent} />
             </Suspense>
@@ -90,11 +98,11 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
       >
         <div className="container mx-auto px-4 py-20 md:py-28">
           <p className="text-base font-semibold uppercase tracking-widest opacity-90">{site.state ?? "India"}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">{site.name}</h1>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">{site.name}</h1>
           <p className="mt-4 max-w-2xl text-lg opacity-95">{b.tagline ?? site.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Suspense fallback={null}>
-              <BookButton slug={site.slug} className="rounded bg-white px-6 py-3 text-base font-bold text-slate-900 no-underline shadow-md hover:bg-slate-100" />
+              <BookButton slug={site.slug} className="rounded bg-white px-6 py-3 text-base font-bold text-ink no-underline shadow-md hover:bg-slate-100" />
             </Suspense>
             <a href="#facilities" className="rounded border border-white/70 px-6 py-3 text-base font-bold text-white no-underline hover:bg-white/10">
               See what we offer
@@ -106,32 +114,32 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
       <main>
         <section id="about" className="container mx-auto grid gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">About the testing site</h2>
-            <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-700">{b.about ?? site.description}</p>
+            <h2 className="text-2xl font-semibold text-ink">About the testing site</h2>
+            <p className="mt-4 whitespace-pre-line leading-relaxed text-ink">{b.about ?? site.description}</p>
           </div>
-          <dl className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-5 text-base">
+          <dl className="space-y-3 rounded-lg border border-line bg-surface-alt p-5 text-base">
             {address && (
               <div>
-                <dt className="text-sm font-semibold uppercase tracking-wide text-slate-500">Address</dt>
+                <dt className="text-sm font-semibold uppercase tracking-wide text-muted">Address</dt>
                 <dd>{address}</dd>
               </div>
             )}
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-slate-500">Open</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-muted">Open</dt>
               <dd>{hoursSummary(site.hours as Partial<Hours>)}</dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-slate-500">Accepts</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-muted">Accepts</dt>
               <dd>{limitsSummary(limits) || "-"}</dd>
             </div>
             {limits?.categories && (
               <div>
-                <dt className="text-sm font-semibold uppercase tracking-wide text-slate-500">Drone categories</dt>
+                <dt className="text-sm font-semibold uppercase tracking-wide text-muted">Drone categories</dt>
                 <dd className="capitalize">{limits.categories.join(", ")}</dd>
               </div>
             )}
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-slate-500">Airspace</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-muted">Airspace</dt>
               <dd>
                 {zoneRows.length === 0
                   ? `${zoneInfo.green.label}. ${zoneInfo.green.permission}`
@@ -141,11 +149,11 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
           </dl>
         </section>
 
-        <section id="facilities" className="border-y border-slate-200 bg-slate-50 py-14">
+        <section id="facilities" className="border-y border-line bg-surface-alt py-14">
           <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
             <div className="min-w-0">
-              <h2 className="text-2xl font-bold text-slate-900">Facilities and prices</h2>
-              <div className="mt-6 overflow-x-auto border border-slate-300 bg-white">
+              <h2 className="text-2xl font-semibold text-ink">Facilities and prices</h2>
+              <div className="mt-6 overflow-x-auto border border-line bg-white">
                 <table className="w-full text-left text-base">
                   <thead>
                     <tr className="text-sm uppercase tracking-wide" style={accent}>
@@ -156,29 +164,29 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
                   </thead>
                   <tbody>
                     {provided.map((i) => (
-                      <tr key={i.id} className="border-t border-slate-200">
+                      <tr key={i.id} className="border-t border-line">
                         <td className="px-4 py-2.5">
-                          <span className="flex items-center gap-2 font-semibold text-slate-900">
+                          <span className="flex items-center gap-2 font-semibold text-ink">
                             <ItemMarker kind={i.kind} mode={i.mode} />
                             {i.name}
                           </span>
-                          <span className="ml-[1.375rem] block text-sm text-slate-500">{kindInfo(i.kind).label}</span>
+                          <span className="ml-[1.375rem] block text-sm text-muted">{kindInfo(i.kind).label}</span>
                         </td>
-                        <td className="px-4 py-2.5 text-slate-700">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
-                        <td className="px-4 py-2.5 text-right text-slate-900">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
+                        <td className="px-4 py-2.5 text-ink">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
+                        <td className="px-4 py-2.5 text-right text-ink">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               {broughtIn.length > 0 && (
-                <p className="mt-6 text-base text-slate-700">
+                <p className="mt-6 text-base text-ink">
                   <strong>You may bring your own:</strong> {broughtIn.map((i) => kindInfo(i.kind).label).join(", ")}, in the marked zones.
                 </p>
               )}
             </div>
             <div id="map" className="min-w-0 scroll-mt-20">
-              <h2 className="text-2xl font-bold text-slate-900">Where to find us</h2>
+              <h2 className="text-2xl font-semibold text-ink">Where to find us</h2>
               <div className="mt-6">
                 <SiteMapView
               boundary={cleanPolygon(geo?.boundary)}
@@ -194,13 +202,13 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
         <section id="contact" className="py-14" style={accent}>
           <div className="container mx-auto grid gap-8 px-4 md:grid-cols-[1.2fr_1fr]">
             <div>
-              <h2 className="text-2xl font-bold">Book a slot</h2>
+              <h2 className="text-2xl font-semibold">Book a slot</h2>
               <p className="mt-3 max-w-xl opacity-90">
                 Requests are made through the Drone Parikshan Portal, which reserves the pads, the airspace over the site and the items you need in one request.
               </p>
               <div className="mt-6">
                 <Suspense fallback={null}>
-                  <BookButton slug={site.slug} className="inline-block rounded bg-white px-6 py-3 text-base font-bold text-slate-900 no-underline shadow-md hover:bg-slate-100" />
+                  <BookButton slug={site.slug} className="inline-block rounded bg-white px-6 py-3 text-base font-bold text-ink no-underline shadow-md hover:bg-slate-100" />
                 </Suspense>
               </div>
             </div>
@@ -238,7 +246,7 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-5 text-center text-sm text-slate-500">
+      <footer className="border-t border-line bg-white py-5 text-center text-sm text-muted">
         © {year} {site.owner_name}. Bookings run on the {portal.name}.
       </footer>
     </div>
