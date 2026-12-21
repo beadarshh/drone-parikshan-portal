@@ -10,7 +10,7 @@ export default async function FeaturedSites() {
   if (sites.length === 0) return null;
 
   return (
-    <section aria-labelledby="featured-heading" className="container mx-auto px-4 pb-12">
+    <section aria-labelledby="featured-heading" className="content-container px-4 pb-12">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
         <h2 id="featured-heading" className="text-2xl font-semibold text-ink">
           Testing sites

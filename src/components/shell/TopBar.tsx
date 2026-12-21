@@ -8,7 +8,7 @@ export default function TopBar() {
   const hasDepartment = site.department.en || site.department.hi;
   return (
     <div className="border-b border-line bg-surface-raised text-[11px] text-ink">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-1 md:flex-row">
+      <div className="page-container flex flex-col items-center justify-between gap-2 px-4 py-1 md:flex-row">
         <div className="flex items-center space-x-4">
           <div className={`flex flex-col pr-3 text-right ${hasDepartment ? "border-r border-line" : ""}`}>
             <span lang="hi" className="font-bold">

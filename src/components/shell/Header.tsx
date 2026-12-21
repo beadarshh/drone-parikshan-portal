@@ -7,7 +7,7 @@ import Logo from "./Logo";
 export default function Header() {
   return (
     <header className="relative z-20 bg-surface-raised py-4 shadow-sm">
-      <div className="container mx-auto flex items-center justify-between px-4">
+      <div className="page-container flex items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-3 no-underline" aria-label={`${site.name}, home`}>
           <span className="flex h-20 min-w-16 items-center justify-center">
             <Logo height={80} />

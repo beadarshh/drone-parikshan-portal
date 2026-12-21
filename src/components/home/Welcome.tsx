@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 // The welcome block: what the portal is for, and how to start.
 export default function Welcome() {
   return (
-    <section aria-labelledby="welcome-heading" className="container mx-auto grid gap-8 px-4 py-12 lg:grid-cols-[1fr_20rem]">
+    <section aria-labelledby="welcome-heading" className="content-container grid gap-8 px-4 py-12 lg:grid-cols-[1fr_20rem]">
       <div>
         <h2 id="welcome-heading" className="border-b border-line pb-3 text-2xl font-semibold text-ink">
           Welcome to <span className="text-t23-blue dark:text-link">{site.name}</span>

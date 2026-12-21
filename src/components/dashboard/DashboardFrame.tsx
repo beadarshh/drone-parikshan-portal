@@ -11,6 +11,7 @@ import {
   FaUserCircle,
 } from "react-icons/fa";
 import { requireUser } from "@/lib/auth";
+import { pendingCounts } from "@/lib/pending";
 import { roleLabel, type Role } from "@/config/auth";
 import Link from "next/link";
 import { site } from "@/config/site";
@@ -59,6 +60,7 @@ export default async function DashboardFrame({ role, children }: { role: Role; c
   const user = await requireUser(role);
   if (role === "owner" && user.orgStatus && user.orgStatus !== "approved") return <ApprovalPending user={user} />;
   const home = `/${role === "operator" ? "app" : role}/dashboard`;
+  const pending = await pendingCounts(user);
 
   return (
     <div className="flex h-dvh overflow-hidden bg-surface-alt">
@@ -76,7 +78,7 @@ export default async function DashboardFrame({ role, children }: { role: Role; c
             <span className="block text-xs font-bold uppercase tracking-wide">{site.name}</span>
           </span>
         </Link>
-        <SidebarNav items={navFor[role]} />
+        <SidebarNav items={navFor[role]} pending={pending} />
         <div className="flex items-center justify-center gap-3 border-t border-white/10 p-3 lg:justify-start">
           <span
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold"

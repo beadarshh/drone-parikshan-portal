@@ -58,7 +58,7 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
       <title>{`${site.name} | ${site.owner_name}`}</title>
 
       <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-3">
+        <div className="page-container flex flex-wrap items-center justify-between gap-4 px-4 py-3">
           <a href="#top" className="flex items-center gap-3 no-underline">
             {b.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -96,9 +96,9 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
           color: "#ffffff",
         }}
       >
-        <div className="container mx-auto px-4 py-20 md:py-28">
+        <div className="page-container px-4 py-20 md:py-28">
           <p className="text-base font-semibold uppercase tracking-widest opacity-90">{site.state ?? "India"}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">{site.name}</h1>
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">{site.name}</h1>
           <p className="mt-4 max-w-2xl text-lg opacity-95">{b.tagline ?? site.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Suspense fallback={null}>
@@ -112,10 +112,10 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
       </section>
 
       <main>
-        <section id="about" className="container mx-auto grid gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr]">
+        <section id="about" className="content-container grid gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-2xl font-semibold text-ink">About the testing site</h2>
-            <p className="mt-4 whitespace-pre-line leading-relaxed text-ink">{b.about ?? site.description}</p>
+            <h2 className="text-2xl font-bold text-ink">About the testing site</h2>
+            <p className="mt-4 whitespace-pre-line text-ink">{b.about ?? site.description}</p>
           </div>
           <dl className="space-y-3 rounded-lg border border-line bg-surface-alt p-5 text-base">
             {address && (
@@ -150,9 +150,9 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
         </section>
 
         <section id="facilities" className="border-y border-line bg-surface-alt py-14">
-          <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div className="content-container grid gap-10 px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
             <div className="min-w-0">
-              <h2 className="text-2xl font-semibold text-ink">Facilities and prices</h2>
+              <h2 className="text-2xl font-bold text-ink">Facilities and prices</h2>
               <div className="mt-6 overflow-x-auto border border-line bg-white">
                 <table className="w-full text-left text-base">
                   <thead>
@@ -186,7 +186,7 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
               )}
             </div>
             <div id="map" className="min-w-0 scroll-mt-20">
-              <h2 className="text-2xl font-semibold text-ink">Where to find us</h2>
+              <h2 className="text-2xl font-bold text-ink">Where to find us</h2>
               <div className="mt-6">
                 <SiteMapView
               boundary={cleanPolygon(geo?.boundary)}
@@ -200,9 +200,9 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
         </section>
 
         <section id="contact" className="py-14" style={accent}>
-          <div className="container mx-auto grid gap-8 px-4 md:grid-cols-[1.2fr_1fr]">
+          <div className="content-container grid gap-8 px-4 md:grid-cols-[1.2fr_1fr]">
             <div>
-              <h2 className="text-2xl font-semibold">Book a slot</h2>
+              <h2 className="text-2xl font-bold">Book a slot</h2>
               <p className="mt-3 max-w-xl opacity-90">
                 Requests are made through the Drone Parikshan Portal, which reserves the pads, the airspace over the site and the items you need in one request.
               </p>

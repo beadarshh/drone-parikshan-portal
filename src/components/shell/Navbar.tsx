@@ -17,7 +17,7 @@ export default function Navbar() {
 
   return (
     <nav aria-label="Main" className="sticky top-0 z-50 bg-gov-blue text-white shadow-md">
-      <div className="container mx-auto flex items-center justify-between px-4">
+      <div className="page-container flex items-center justify-between px-4">
         <button
           type="button"
           className="my-2 inline-flex items-center gap-2 rounded border border-white/60 px-3 py-1.5 text-sm font-semibold text-white md:hidden"

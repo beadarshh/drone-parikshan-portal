@@ -72,6 +72,20 @@
   }
 }
 
+/* The width of the page content. Tailwind's own "container" changes width in steps at each breakpoint, so the layout
+   looked different on every screen size and zoom level. These are single smooth rules instead.
+   page-container: the top bar, header, menu and hero. content-container: the sections after the hero, with a
+   little more room at the sides. Both keep the same left edge on every screen, apart from that extra margin. */
+@utility page-container {
+  width: min(100% - 2 * clamp(2.25rem, 2.5vw, 3rem), 140rem);
+  margin-inline: auto;
+}
+
+@utility content-container {
+  width: min(100% - 2 * clamp(3.5rem, 5.5vw, 7rem), 140rem);
+  margin-inline: auto;
+}
+
 /* Base styles live in the base layer so Tailwind utilities (text-white and so on) can override them. */
 @layer base {
   html {
