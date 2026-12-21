@@ -12,7 +12,7 @@ export default function Logo({ height = 80 }: { height?: number }) {
         height={height}
         unoptimized
         priority
-        className="object-contain"
+        className="object-contain dark:invert"
         style={{ height, width: "auto" }}
       />
     );

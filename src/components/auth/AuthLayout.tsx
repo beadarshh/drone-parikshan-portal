@@ -39,7 +39,7 @@ export default function AuthLayout({
           <div className="overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-2xl">{children}</div>
 
           <div className="mt-8 text-center">
-            {site.emblemSrc ? <Image src={site.emblemSrc} alt="State Emblem of India" width={48} height={60} unoptimized className="mx-auto h-12 w-auto opacity-50 grayscale" /> : null}
+            {site.emblemSrc ? <Image src={site.emblemSrc} alt="State Emblem of India" width={48} height={60} unoptimized className="mx-auto h-12 w-auto opacity-50 grayscale dark:invert" /> : null}
             <p className="mt-3 text-xs text-muted">{site.name}, Government of India</p>
           </div>
         </div>

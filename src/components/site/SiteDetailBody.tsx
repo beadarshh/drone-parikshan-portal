@@ -5,7 +5,8 @@ import { zonesToCollection } from "@/lib/airspace";
 import { limitsSummary, type SiteLimits } from "@/lib/fit";
 import { formatMoney } from "@/lib/format";
 import type { SiteDetailData } from "@/lib/site-detail";
-import { hoursSummary, kindInfo, type Hours } from "@/lib/site-model";
+import { cleanAddress, formatAddress, hoursSummary, kindInfo, type Hours } from "@/lib/site-model";
+import ItemMarker from "./ItemMarker";
 import { zoneInfo, zoneLabel, zonePermission } from "@/config/airspace";
 
 // A site's map, items, rules and airspace. The caller supplies the booking button.
@@ -13,6 +14,8 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
   const { site, geo, items, zoneRows } = data;
   const limits = site.limits as SiteLimits | null;
   const hours = (site.hours ?? {}) as Partial<Hours>;
+  const addr = cleanAddress(site.address);
+  const address = addr.line1 || addr.line2 || addr.city || addr.pincode ? formatAddress(addr, site.state) : "";
 
   const mapItems = items.map((i) => ({
     key: i.id,
@@ -52,7 +55,12 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
               <tbody>
                 {provided.map((i) => (
                   <tr key={i.id} className="border-t border-line">
-                    <td className="px-4 py-2 font-semibold text-ink">{i.name}</td>
+                    <td className="px-4 py-2 font-semibold text-ink">
+                      <span className="inline-flex items-center gap-2">
+                        <ItemMarker kind={i.kind} mode={i.mode} />
+                        {i.name}
+                      </span>
+                    </td>
                     <td className="px-4 py-2 text-ink">{kindInfo(i.kind).label}</td>
                     <td className="px-4 py-2 text-ink">
                       {i.kind === "pad" || i.kind === "runway" ? "Bookable by time" : `${i.stock} in stock`}
@@ -68,13 +76,16 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
           {broughtIn.length > 0 && (
             <>
               <h3 className="mt-5 text-sm font-bold text-ink">You may bring</h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink">
+              <ul className="mt-2 space-y-1 text-sm text-ink">
                 {broughtIn.map((i) => (
-                  <li key={i.id}>
+                  <li key={i.id} className="flex items-center gap-2">
+                    <ItemMarker kind={i.kind} mode={i.mode} />
+                    <span>
                     {kindInfo(i.kind).label}, in the marked zone
                     {i.rules?.max_quantity ? `, up to ${i.rules.max_quantity}` : ""}
                     {i.rules?.max_kva ? `, up to ${i.rules.max_kva} kVA` : ""}
                     {i.rules?.approval === "required" ? " (owner approval needed)" : ""}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -94,8 +105,8 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
               <dd>{site.owner_name}</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-muted">State</dt>
-              <dd>{site.state ?? "-"}</dd>
+              <dt className="text-xs uppercase tracking-wide text-muted">{address ? "Address" : "State"}</dt>
+              <dd>{address || (site.state ?? "-")}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-muted">Open</dt>

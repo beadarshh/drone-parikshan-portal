@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PublicFrame from "@/components/shell/PublicFrame";
@@ -25,7 +26,11 @@ async function SiteOrWebsite({ params }: { params: Promise<{ slug: string }> }) 
   const data = await loadSiteDetail(slug);
   if (!data) notFound();
 
-  if (data.site.website_live) return <HostedSite data={data} />;
+  if (data.site.website_live) {
+    // The year in the footer changes with the clock, so it is read at request time, not baked into the cached page.
+    await io();
+    return <HostedSite data={data} year={new Date().getFullYear()} />;
+  }
 
   return (
     <PublicFrame>

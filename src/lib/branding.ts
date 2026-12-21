@@ -48,6 +48,13 @@ export function cleanBranding(input: Record<string, unknown>): Branding {
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as Branding;
 }
 
+// The colour mixed with black, for hover states and darker shades of the theme colour. amount is 0 to 1.
+export function shade(hex: string, amount: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const part = (shift: number) => Math.round(((n >> shift) & 255) * (1 - amount)).toString(16).padStart(2, "0");
+  return `#${part(16)}${part(8)}${part(0)}`;
+}
+
 // Black or white text, whichever reads better on the theme colour.
 export function onColour(hex: string): "#ffffff" | "#111827" {
   const n = parseInt(hex.slice(1), 16);

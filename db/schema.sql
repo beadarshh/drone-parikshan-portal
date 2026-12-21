@@ -92,6 +92,7 @@ create table sites (
   slug            text not null unique,
   name            text not null,
   state           text,
+  address         jsonb not null default '{}'::jsonb,  -- {line1, line2, city, pincode}; the state is its own column
   description     text,
   boundary        geometry(Polygon, 4326),
   operating_area  geometry(Polygon, 4326),
@@ -299,7 +300,8 @@ create view live_sites with (security_invoker = false) as
     o.name as owner_name,
     st_asgeojson(st_centroid(coalesce(s.operating_area, s.boundary)))::jsonb as centre,
     coalesce((select array_agg(distinct i.kind) from site_items i where i.site_id = s.id and i.mode = 'provided'), '{}') as kinds,
-    (select count(*)::int from site_items i where i.site_id = s.id and i.kind = 'pad') as pad_count
+    (select count(*)::int from site_items i where i.site_id = s.id and i.kind = 'pad') as pad_count,
+    s.address
   from sites s
   join orgs o on o.id = s.org_id
   where s.status = 'live' and o.status = 'approved';
@@ -684,16 +686,16 @@ begin
   end if;
 
   if s.boundary is null then
-    problems := problems || 'Draw the site boundary on the map.';
+    problems := problems || 'Draw the site boundary on the map.'::text;
   end if;
   if s.operating_area is null then
-    problems := problems || 'Draw the flying area on the map.';
+    problems := problems || 'Draw the flying area on the map.'::text;
   end if;
   if s.boundary is not null and s.operating_area is not null and not st_covers(s.boundary, s.operating_area) then
-    problems := problems || 'The flying area must sit inside the site boundary.';
+    problems := problems || 'The flying area must sit inside the site boundary.'::text;
   end if;
   if not exists (select 1 from site_items where site_id = p_site and kind in ('pad', 'runway')) then
-    problems := problems || 'Add at least one pad or runway.';
+    problems := problems || 'Add at least one pad or runway.'::text;
   end if;
 
   for r in select name, kind, geometry from site_items where site_id = p_site order by created_at, name loop
@@ -727,6 +729,7 @@ begin
   update sites set
     name           = coalesce(nullif(trim(p_details->>'name'), ''), name),
     state          = case when p_details ? 'state' then nullif(trim(p_details->>'state'), '') else state end,
+    address        = case when p_details ? 'address' and jsonb_typeof(p_details->'address') = 'object' then p_details->'address' else address end,
     description    = case when p_details ? 'description' then nullif(trim(p_details->>'description'), '') else description end,
     hours          = coalesce(p_details->'hours', hours),
     limits         = coalesce(p_details->'limits', limits),

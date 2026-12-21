@@ -10,7 +10,7 @@ export default async function FeaturedSites() {
   if (sites.length === 0) return null;
 
   return (
-    <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 pb-12">
+    <section aria-labelledby="featured-heading" className="container mx-auto px-4 pb-12">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
         <h2 id="featured-heading" className="text-2xl font-semibold text-ink">
           Testing sites
@@ -31,7 +31,7 @@ export default async function FeaturedSites() {
               <div className="border-b border-line bg-surface-alt px-4 py-2 text-xs font-medium text-muted">{s.state ?? "India"}</div>
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="text-base font-semibold text-ink">
-                  <Link href={`/sites/${s.slug}`} className="text-ink no-underline hover:underline">
+                  <Link href={`/sites/${s.slug}`} target="_blank" rel="noopener noreferrer" className="text-ink no-underline hover:underline">
                     {s.name}
                   </Link>
                 </h3>
@@ -62,6 +62,8 @@ export default async function FeaturedSites() {
                   </p>
                   <Link
                     href={`/sites/${s.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-3 block rounded border border-t23-blue px-3 py-2 text-center text-sm font-semibold text-t23-blue no-underline hover:bg-t23-blue/10 dark:text-link"
                   >
                     View testing site

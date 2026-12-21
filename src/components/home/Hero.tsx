@@ -87,7 +87,7 @@ export default function Hero() {
               className={`object-cover ${s.position}`}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-gov-navy/90 via-gov-navy/55 to-transparent" />
-            <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-14 pb-24 text-white">
+            <div className="relative container mx-auto flex h-full flex-col justify-center px-4 pb-24 text-white">
               <h2 className="max-w-2xl text-3xl font-semibold leading-tight md:text-4xl">{s.title}</h2>
               <p className="mt-4 max-w-xl text-base font-normal text-blue-50 md:text-lg">{s.text}</p>
               <Link

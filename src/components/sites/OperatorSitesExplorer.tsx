@@ -33,7 +33,7 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
       <div className="grid gap-6 xl:grid-cols-[19rem_1fr]">
         <div className="rounded border border-line bg-surface-raised p-5">{filterForm}</div>
         <div className="min-w-0 rounded border border-line bg-surface-raised p-4">
-          <SitesMapView points={toPoints(rows)} panel={filterForm} hrefBase="/app/sites" />
+          <SitesMapView points={toPoints(rows)} panel={filterForm} hrefBase="/app/sites" newTab />
         </div>
       </div>
 
@@ -65,9 +65,9 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
                 rows.map((s) => {
                   const fit = fits.get(s.id);
                   return (
-                    <LinkRow key={s.id} href={`/app/sites/${s.slug}`}>
+                    <LinkRow key={s.id} href={`/app/sites/${s.slug}`} newTab>
                       <td className={tdClass}>
-                        <Link href={`/app/sites/${s.slug}`} className="font-semibold">
+                        <Link href={`/app/sites/${s.slug}`} target="_blank" rel="noopener noreferrer" className="font-semibold">
                           {s.name}
                         </Link>
                         <p className="text-xs text-muted">
@@ -118,7 +118,7 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
                       )}
                       <td className={`${tdClass} whitespace-nowrap`}>
                         <div className="flex gap-2">
-                          <Link href={`/app/sites/${s.slug}`} className={ghostButtonClass}>
+                          <Link href={`/app/sites/${s.slug}`} target="_blank" rel="noopener noreferrer" className={ghostButtonClass}>
                             Details
                           </Link>
                           <Link href={`/app/book?site=${s.slug}`} className={buttonClass}>

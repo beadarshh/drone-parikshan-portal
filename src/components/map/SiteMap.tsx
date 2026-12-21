@@ -59,10 +59,11 @@ type Props = {
 
 type LngLat = [number, number];
 
-// India with a margin around it, islands included. The map cannot be dragged or zoomed out beyond this.
+// India with a wide margin around it. The map is a wide, short box, so a tight limit would stop it zooming out far
+// enough to show the whole country; the limit is only there to keep the map from being dragged far away.
 const INDIA_BOUNDS: [LngLat, LngLat] = [
-  [58, -3],
-  [108, 45],
+  [10, -30],
+  [150, 60],
 ];
 const INDIA_VIEW: [LngLat, LngLat] = [
   [68, 6],
@@ -311,7 +312,7 @@ export default function SiteMap(props: Props) {
       style: STYLES[first.basemap],
       bounds: INDIA_VIEW,
       maxBounds: INDIA_BOUNDS,
-      minZoom: 2.5,
+      minZoom: 2,
       renderWorldCopies: false,
       attributionControl: { compact: true },
       doubleClickZoom: false,

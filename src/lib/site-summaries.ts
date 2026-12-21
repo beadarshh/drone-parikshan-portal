@@ -1,4 +1,5 @@
-import { createClient } from "@/lib/supabase/server";
+import { cacheLife, cacheTag } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { SiteLimits } from "@/lib/fit";
 import type { Hours } from "@/lib/site-model";
 import type { SiteSummary } from "@/components/sites/types";
@@ -20,8 +21,14 @@ type Row = {
 type ItemRow = { site_id: string; kind: string; mode: string; price: number; stock: number };
 
 // Every live site with what the Find Testing Sites screens show: its centre on the map, lowest pad price and items.
+// This is public data, the same for everyone, so it is cached and shared instead of read from the database on each
+// visit. The "sites" tag is cleared when an owner or the administrator changes a site (see updateTag in the actions).
 export async function loadSiteSummaries(): Promise<SiteSummary[]> {
-  const supabase = await createClient();
+  "use cache";
+  cacheTag("sites");
+  cacheLife({ stale: 60, revalidate: 120, expire: 3600 });
+
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("live_sites")
     .select("id, slug, name, state, description, limits, hours, owner_name, kinds, pad_count, centre")

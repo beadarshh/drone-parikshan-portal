@@ -13,7 +13,8 @@ export default function Ticker() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="absolute bottom-0 left-0 z-20 flex w-full border-t border-white/5 bg-gov-navy/95 text-white backdrop-blur-lg">
+    <div className="absolute bottom-0 left-0 z-20 w-full border-t border-white/5 bg-gov-navy/95 text-white backdrop-blur-lg">
+    <div className="container mx-auto flex">
       <div className="flex shrink-0 items-center bg-accent px-4 py-3 text-xs font-semibold tracking-wide md:px-8 md:py-4 md:text-sm">
         Latest updates
       </div>
@@ -47,6 +48,7 @@ export default function Ticker() {
           </svg>
         )}
       </button>
+    </div>
     </div>
   );
 }

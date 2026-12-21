@@ -11,7 +11,7 @@ const steps = [
 export default function InfoBoxes() {
   return (
     <section aria-labelledby="steps-heading" className="border-y border-line bg-surface-alt py-12">
-      <div className="mx-auto max-w-7xl px-4">
+      <div className="container mx-auto px-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="steps-heading" className="text-2xl font-semibold text-ink">
             How to book a site

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import type { Point } from "geojson";
-import { saveSite, setSiteLive } from "@/app/owner/actions";
+import { createSite, saveSite, setSiteLive } from "@/app/owner/actions";
 import { ErrorNote, inputClass } from "@/components/auth/fields";
 import { Badge, buttonClass, ghostButtonClass } from "@/components/dashboard/ui";
 import MapFrame, { mapBoxClass } from "@/components/map/MapFrame";
@@ -25,8 +25,9 @@ const SiteMap = dynamic(() => import("@/components/map/SiteMap"), {
   loading: () => <div className="flex h-full min-h-[24rem] items-center justify-center rounded bg-surface-alt text-sm text-muted">Loading the map...</div>,
 });
 
+// id is null for a testing site that has not been created yet: the same editor is used to add one.
 export type EditorSite = {
-  id: string;
+  id: string | null;
   slug: string;
   status: "draft" | "live";
   websiteLive: boolean;
@@ -51,7 +52,9 @@ const snapshotOf = (details: SiteDetails, boundary: unknown, area: unknown, item
 let toolCounter = 0;
 
 export default function SiteEditor({ site }: { site: EditorSite }) {
-  const [tab, setTab] = useState<Tab>("map");
+  const isNew = site.id === null;
+  const siteId = site.id ?? "";
+  const [tab, setTab] = useState<Tab>(isNew ? "details" : "map");
   const [details, setDetails] = useState(site.details);
   const [boundary, setBoundary] = useState<PolygonGeometry | null>(site.boundary);
   const [area, setArea] = useState<PolygonGeometry | null>(site.area);
@@ -145,7 +148,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
 
   // --- saving --------------------------------------------------------------------------------------------
   const persist = async (): Promise<boolean> => {
-    const result = await saveSite(site.id, { details, boundary, area, items });
+    const result = await saveSite(siteId, { details, boundary, area, items });
     if (!result.ok) {
       setMessage({ kind: "error", text: result.error });
       return false;
@@ -165,6 +168,12 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
   const save = () =>
     startTransition(async () => {
       setMessage(null);
+      if (isNew) {
+        // On success this opens the new site in the editor, so only a failure comes back.
+        const result = await createSite({ details, boundary, area, items });
+        if (result && !result.ok) setMessage({ kind: "error", text: result.error });
+        return;
+      }
       if (await persist()) setMessage({ kind: "ok", text: "Changes saved." });
     });
 
@@ -172,7 +181,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
     startTransition(async () => {
       setMessage(null);
       if (dirty && !(await persist())) return;
-      const result = await setSiteLive(site.id, true, websiteLive);
+      const result = await setSiteLive(siteId, true, websiteLive);
       if (result.ok) {
         setStatus("live");
         setServerProblems([]);
@@ -186,7 +195,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
   const takeOffline = () =>
     startTransition(async () => {
       setMessage(null);
-      const result = await setSiteLive(site.id, false);
+      const result = await setSiteLive(siteId, false);
       if (result.ok) {
         setStatus("draft");
         setWebsiteLive(false);
@@ -201,7 +210,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
     }
     startTransition(async () => {
       setMessage(null);
-      const result = await setSiteLive(site.id, true, value);
+      const result = await setSiteLive(siteId, true, value);
       if (result.ok) {
         setWebsiteLive(value);
         setMessage({ kind: "ok", text: value ? "The website is published." : "The website is unpublished." });
@@ -226,16 +235,18 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
   );
 
   const problemCount = check.problems.length;
+  const saveLabel = isNew ? "Create testing site" : "Save changes";
+  const statusText = isNew ? "Not saved yet." : dirty ? "You have unsaved changes." : "All changes saved.";
 
   // Shown in the side panel when the map is expanded, so saving does not need the page behind it.
   const itemsPanel = (
     <div className="space-y-4">
       <div className="rounded border border-line bg-surface-alt p-3">
         <p className="text-sm text-muted" role="status">
-          {message ? message.text : dirty ? "You have unsaved changes." : "All changes saved."}
+          {message ? message.text : statusText}
         </p>
-        <button type="button" onClick={save} disabled={pending || !dirty} className={`${buttonClass} mt-2 w-full`}>
-          {pending ? "Saving..." : "Save changes"}
+        <button type="button" onClick={save} disabled={pending || (!isNew && !dirty)} className={`${buttonClass} mt-2 w-full`}>
+          {pending ? "Saving..." : saveLabel}
         </button>
       </div>
       <ItemsPanel items={items} selectedKey={selectedKey} badKeys={check.badItems} onSelect={setSelectedKey} onChange={setItems} onPlace={placeItem} />
@@ -245,10 +256,12 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
   return (
     <div className="rounded bg-surface-raised shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-        <h2 className="text-lg font-bold text-ink">{site.details.name}</h2>
-        <Link href={`/owner/sites/${site.id}/website`} className="text-sm font-semibold">
-          Website settings
-        </Link>
+        <h2 className="text-lg font-bold text-ink">{isNew ? "Add a testing site" : site.details.name}</h2>
+        {!isNew && (
+          <Link href={`/owner/sites/${siteId}/website`} className="text-sm font-semibold">
+            Website settings
+          </Link>
+        )}
       </div>
       {/* Header: status, save */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
@@ -256,7 +269,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
           <Badge tone={status === "live" ? "live" : "draft"}>{status === "live" ? "Live" : "Draft"}</Badge>
           {websiteLive && <Badge tone="info">Website published</Badge>}
           <span className="text-sm text-muted" role="status">
-            {dirty ? "You have unsaved changes." : "All changes saved."}
+            {statusText}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -265,8 +278,8 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
               {message.text}
             </span>
           )}
-          <button type="button" onClick={save} disabled={pending || !dirty} className={buttonClass}>
-            {pending ? "Saving..." : "Save changes"}
+          <button type="button" onClick={save} disabled={pending || (!isNew && !dirty)} className={buttonClass}>
+            {pending ? "Saving..." : saveLabel}
           </button>
         </div>
       </div>
@@ -277,7 +290,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
         {tabButton("live", "Go live", problemCount ? `${problemCount}` : undefined)}
       </div>
 
-      {tab === "details" && <DetailsForm details={details} onChange={setDetails} />}
+      {tab === "details" && <DetailsForm details={details} onChange={setDetails} requireAddress={isNew} />}
 
       {tab === "map" && (
         <MapFrame title="Mark the site" panel={itemsPanel}>
@@ -408,6 +421,14 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
             )}
           </div>
 
+          {isNew ? (
+            <div className="rounded border border-line p-5">
+              <h3 className="text-base font-bold text-ink">Create the testing site first</h3>
+              <p className="mt-1 text-sm text-muted">
+                Fill in the details, and mark the boundary, flying area, pads and items on the map if you can. Then choose Create testing site. It starts as a draft that only you can see, and you can go live from here once everything is in place.
+              </p>
+            </div>
+          ) : (
           <div className="space-y-5">
             <div className="rounded border border-line p-5">
               <h3 className="text-base font-bold text-ink">Site status</h3>
@@ -451,6 +472,7 @@ export default function SiteEditor({ site }: { site: EditorSite }) {
               </p>
             </div>
           </div>
+          )}
         </div>
       )}
     </div>

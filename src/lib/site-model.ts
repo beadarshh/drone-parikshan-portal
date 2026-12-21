@@ -86,9 +86,56 @@ export const DRONE_CATEGORIES = ["nano", "micro", "small", "medium", "large"];
 export const FLIGHT_MODES = ["VLOS", "BVLOS"];
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+// Opening hours and limits as they come from a form, cleaned so only valid values are stored.
+export function cleanHours(raw: unknown): Hours {
+  const h = (raw && typeof raw === "object" ? raw : {}) as Partial<Hours>;
+  const days = Array.isArray(h.days) ? [...new Set(h.days.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort() : [];
+  const time = (v: unknown, fallback: string) => (typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : fallback);
+  return { days, open: time(h.open, DEFAULT_HOURS.open), close: time(h.close, DEFAULT_HOURS.close) };
+}
+
+export function cleanLimits(raw: unknown): Limits {
+  const l = (raw && typeof raw === "object" ? raw : {}) as Partial<Limits>;
+  const num = (v: unknown, fallback: number) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : fallback);
+  const pick = (v: unknown, allowed: string[]) => (Array.isArray(v) ? allowed.filter((a) => v.includes(a)) : []);
+  return {
+    max_mtow_kg: num(l.max_mtow_kg, DEFAULT_LIMITS.max_mtow_kg),
+    categories: pick(l.categories, DRONE_CATEGORIES),
+    altitude_cap_m: num(l.altitude_cap_m, DEFAULT_LIMITS.altitude_cap_m),
+    flight_modes: pick(l.flight_modes, FLIGHT_MODES),
+    night: Boolean(l.night),
+  };
+}
+
+// A site's address. The state is kept in SiteDetails.state, because the site filters use it.
+export type SiteAddress = { line1: string; line2: string; city: string; pincode: string };
+export const EMPTY_ADDRESS: SiteAddress = { line1: "", line2: "", city: "", pincode: "" };
+
+// An Indian PIN code is six digits and does not start with 0.
+export const isPincode = (v: string) => /^[1-9][0-9]{5}$/.test(v);
+
+// Whatever came from the database or the form, as a clean address.
+export function cleanAddress(raw: unknown): SiteAddress {
+  const a = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  return {
+    line1: text(a.line1, 120),
+    line2: text(a.line2, 120),
+    city: text(a.city, 60),
+    pincode: text(a.pincode, 6).replace(/\D/g, ""),
+  };
+}
+
+// "Line 1, Line 2, City, State - 123456", leaving out what is empty.
+export function formatAddress(a: SiteAddress, state?: string | null): string {
+  const place = [a.city, state].filter(Boolean).join(", ");
+  return [a.line1, a.line2, a.pincode ? `${place} - ${a.pincode}` : place].filter(Boolean).join(", ");
+}
+
 export type SiteDetails = {
   name: string;
   state: string;
+  address: SiteAddress;
   description: string;
   hours: Hours;
   limits: Limits;

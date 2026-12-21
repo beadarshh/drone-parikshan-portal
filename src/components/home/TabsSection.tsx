@@ -59,7 +59,7 @@ export default function TabsSection() {
   };
 
   return (
-    <section aria-labelledby="guides-heading" className="mx-auto max-w-7xl px-4 py-12">
+    <section aria-labelledby="guides-heading" className="container mx-auto px-4 py-12">
       <h2 id="guides-heading" className="text-2xl font-semibold text-ink">
         Guides
       </h2>

@@ -88,7 +88,7 @@ export default async function BookPage({ searchParams }: { searchParams: SearchP
       <PageHeader
         description={site.name}
         actions={
-          <Link href={`/app/sites/${site.slug}`} className="text-sm font-semibold">
+          <Link href={`/app/sites/${site.slug}`} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold">
             View the testing site page
           </Link>
         }

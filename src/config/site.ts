@@ -8,8 +8,7 @@ export const site = {
   department: { en: "", hi: "" },
   // Emblem shown at the left of the header. A path under /public, or a remote image on an allowed host
   // (see images.remotePatterns in next.config.ts). Set to null to show the portal mark instead.
-  emblemSrc:
-    "https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" as string | null,
+  emblemSrc: "/images/emblem.svg" as string | null,
 };
 
 export type NavLink = { label: string; href: string };

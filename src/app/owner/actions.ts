@@ -1,20 +1,33 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { cleanBranding } from "@/lib/branding";
 import { slugify } from "@/lib/format";
-import { DEFAULT_HOURS, DEFAULT_LIMITS, type EditorItem, type PolygonGeometry, type SiteDetails } from "@/lib/site-model";
+import { cleanAddress, cleanHours, cleanLimits, isPincode, type EditorItem, type PolygonGeometry, type SiteDetails } from "@/lib/site-model";
 
 export type CreateSiteResult = { ok: false; error: string };
 
-export async function createSite(input: { name: string; state: string; description: string }): Promise<CreateSiteResult> {
+// Creates a testing site from the whole editor at once: its details, boundary, flying area, pads and items.
+// Only the details are required to create it; the map can be drawn later, and the site stays a draft until it is
+// complete. Then it opens in the editor.
+export async function createSite(input: SaveInput): Promise<CreateSiteResult> {
   const user = await requireUser("owner");
-  const name = String(input.name ?? "").trim();
+  const details = input.details;
+  const name = String(details?.name ?? "").trim();
   if (name.length < 3) return { ok: false, error: "Enter a name for the testing site (at least 3 characters)." };
   if (!user.orgId) return { ok: false, error: "Your account has no organisation." };
+  const address = cleanAddress(details.address);
+  const state = String(details.state ?? "").trim();
+  if (!address.line1 || !address.city || !state) return { ok: false, error: "Enter the address of the testing site: address line 1, city and state." };
+  if (!isPincode(address.pincode)) return { ok: false, error: "Enter a six-digit PIN code." };
+  const hours = cleanHours(details.hours);
+  const limits = cleanLimits(details.limits);
+  if (hours.days.length === 0) return { ok: false, error: "Choose at least one day the testing site is open." };
+  if (limits.categories.length === 0) return { ok: false, error: "Choose at least one drone class the testing site accepts." };
+  if (limits.flight_modes.length === 0) return { ok: false, error: "Choose at least one flight mode." };
 
   const supabase = await createClient();
   const base = slugify(name);
@@ -27,16 +40,22 @@ export async function createSite(input: { name: string; state: string; descripti
         org_id: user.orgId,
         slug,
         name,
-        state: String(input.state ?? "").trim() || null,
-        description: String(input.description ?? "").trim() || null,
-        hours: DEFAULT_HOURS,
-        limits: DEFAULT_LIMITS,
+        state,
+        address,
+        description: String(details.description ?? "").trim() || null,
+        hours,
+        limits,
       })
       .select("id")
       .single();
     if (data) {
+      // Save the map and items the same way the editor does.
+      const saved = await saveSite(data.id, input);
       revalidatePath("/owner/dashboard");
       revalidatePath("/owner/sites");
+      if (!saved.ok) {
+        return { ok: false, error: "The testing site was created, but its map and items could not be saved. Open it from My Testing Sites and add them again." };
+      }
       redirect(`/owner/sites/${data.id}`);
     }
     if (error && error.code !== "23505") return { ok: false, error: "The testing site could not be created. Please try again." };
@@ -60,6 +79,9 @@ export async function saveSite(siteId: string, input: SaveInput): Promise<SaveRe
   const name = String(input.details?.name ?? "").trim();
   if (name.length < 3) return { ok: false, error: "Enter a name for the testing site (at least 3 characters)." };
 
+  const address = cleanAddress(input.details?.address);
+  if (address.pincode && !isPincode(address.pincode)) return { ok: false, error: "Enter a six-digit PIN code." };
+
   const items = (input.items ?? []).map((i) => ({
     id: i.id ?? null,
     kind: i.kind,
@@ -75,7 +97,7 @@ export async function saveSite(siteId: string, input: SaveInput): Promise<SaveRe
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("save_site", {
     p_site: siteId,
-    p_details: { ...input.details, name },
+    p_details: { ...input.details, name, address },
     p_boundary: input.boundary,
     p_area: input.area,
     p_items: items,
@@ -83,6 +105,8 @@ export async function saveSite(siteId: string, input: SaveInput): Promise<SaveRe
   if (error || !data) return { ok: false, error: "The testing site could not be saved. Please try again." };
   if (!data.ok) return { ok: false, error: "This testing site could not be found." };
 
+  // The public site list and site pages are cached; clear them so the change shows at once.
+  updateTag("sites");
   revalidatePath(`/owner/sites/${siteId}`);
   revalidatePath("/owner/sites");
   revalidatePath("/owner/dashboard");
@@ -112,6 +136,8 @@ export async function setSiteLive(siteId: string, live: boolean, website?: boole
       problems: data.problems ?? undefined,
     };
   }
+  // The public site list and site pages are cached; clear them so the change shows at once.
+  updateTag("sites");
   revalidatePath(`/owner/sites/${siteId}`);
   revalidatePath("/owner/sites");
   revalidatePath("/owner/dashboard");
@@ -134,6 +160,8 @@ export async function saveWebsite(siteId: string, input: Record<string, unknown>
   const { error } = await supabase.from("sites").update({ branding, website_live: publish, updated_at: new Date().toISOString() }).eq("id", siteId);
   if (error) return { ok: false, error: "The website settings could not be saved. Please try again." };
 
+  // The public site list and site pages are cached; clear them so the change shows at once.
+  updateTag("sites");
   revalidatePath(`/owner/sites/${siteId}/website`);
   revalidatePath("/owner/sites");
   revalidatePath("/owner/dashboard");

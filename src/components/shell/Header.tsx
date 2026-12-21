@@ -22,8 +22,11 @@ export default function Header() {
 
         <div className="flex items-center gap-6">
           <div className="hidden flex-col items-end border-r border-line pr-8 text-right md:flex">
-            <p className="text-2xl font-extrabold tracking-tight text-heading">{site.name}</p>
-            <span className="mt-1 text-sm font-semibold uppercase tracking-widest text-link">{site.tagline}</span>
+            <span className="text-lg font-bold uppercase leading-snug tracking-widest text-link">
+              {site.tagline.split(" ").slice(0, 3).join(" ")}
+              <br />
+              {site.tagline.split(" ").slice(3).join(" ")}
+            </span>
           </div>
           <Image
             src="/images/swachh-bharat.png"

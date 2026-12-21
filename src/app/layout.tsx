@@ -20,6 +20,17 @@ export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description:
     "Find a drone testing site and book its pads, runway and items in a single request.",
+  // The State Emblem of India, as a dark mark for light browser themes and a white one for dark themes. The browser
+  // picks the one that matches its own theme. Safari ignores the theme, so it gets the dark mark on white.
+  icons: {
+    icon: [
+      { url: "/icons/emblem-light-32.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/icons/emblem-light-192.png", sizes: "192x192", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/icons/emblem-dark-32.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icons/emblem-dark-192.png", sizes: "192x192", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 // The page frame (top bar, header, menu) lives in each route group's own layout:

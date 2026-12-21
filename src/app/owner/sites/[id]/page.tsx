@@ -6,6 +6,7 @@ import SiteEditor, { type EditorSite } from "@/components/owner/SiteEditor";
 import {
   DEFAULT_HOURS,
   DEFAULT_LIMITS,
+  cleanAddress,
   newKey,
   type EditorItem,
   type ItemGeometry,
@@ -35,7 +36,7 @@ export default async function EditSitePage({ params }: { params: Promise<{ id: s
 
   const { data: site } = await supabase
     .from("sites")
-    .select("id, slug, name, state, description, status, website_live, hours, limits, boundary, operating_area")
+    .select("id, slug, name, state, address, description, status, website_live, hours, limits, boundary, operating_area")
     .eq("id", id)
     .eq("org_id", user.orgId ?? "")
     .maybeSingle();
@@ -69,6 +70,7 @@ export default async function EditSitePage({ params }: { params: Promise<{ id: s
     details: {
       name: site.name,
       state: site.state ?? "",
+      address: cleanAddress(site.address),
       description: site.description ?? "",
       hours: { ...DEFAULT_HOURS, ...(site.hours ?? {}) },
       limits: { ...DEFAULT_LIMITS, ...(site.limits ?? {}) },

@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="mt-12 bg-gov-deep text-white">
       <nav aria-label="Footer" className="border-b border-white/15">
-        <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-1 gap-y-1 px-4 py-3 text-xs">
+        <ul className="container mx-auto flex flex-wrap justify-center gap-x-1 gap-y-1 px-4 py-3 text-xs">
           {footerLinks.map((item, i) => (
             <li key={item.href} className="flex items-center">
               {i > 0 && (
@@ -20,7 +20,7 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
-      <div className="mx-auto max-w-7xl px-4 py-4 text-center text-[0.6875rem] text-white/80">
+      <div className="container mx-auto px-4 py-4 text-center text-[0.6875rem] text-white/80">
         <p>© 2026 {site.name}. All rights reserved.</p>
       </div>
     </footer>

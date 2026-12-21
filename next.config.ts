@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Let other devices on the same network open the dev server by this machine's IP (for example http://192.168.1.20:3000).
+  // Without this, Next.js blocks their requests for dev-only assets and hot reload. These are the private address ranges.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", ...Array.from({ length: 16 }, (_, i) => `172.${16 + i}.*.*`)],
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {

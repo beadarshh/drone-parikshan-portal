@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,6 +18,8 @@ export async function reviewOrg(orgId: string, decision: "approved" | "rejected"
   if (error || !data) return { ok: false, error: "That could not be saved right now. Please try again." };
   if (!data.ok) return { ok: false, error: "This organisation could not be found." };
 
+  // An approved organisation's live sites appear on the public pages, which are cached; clear them.
+  updateTag("sites");
   revalidatePath("/admin/dashboard");
   revalidatePath("/admin/organisations");
   revalidatePath("/admin/sites");

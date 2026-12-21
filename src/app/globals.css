@@ -18,15 +18,16 @@
   --focus: #e08a00;
 }
 
+/* Dark mode uses neutral blacks and greys, with no blue tint. */
 .dark {
-  --surface: #111418;
-  --surface-alt: #181c22;
-  --surface-raised: #1d222a;
+  --surface: #0a0a0a;
+  --surface-alt: #141414;
+  --surface-raised: #181818;
   --text: #ececec;
-  --text-muted: #aab2bb;
-  --border: #323a45;
+  --text-muted: #a8a8a8;
+  --border: #2e2e2e;
   --link: #6cb6f5;
-  --heading: #bfdcff;
+  --heading: #f2f2f2;
   --focus: #ffc61a;
 }
 

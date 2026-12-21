@@ -39,7 +39,7 @@ export default function LoginForm() {
       <p className="text-center text-sm text-muted">
         New to the portal?{" "}
         <Link href="/register" className="font-semibold">
-          Register your organisation
+          Register
         </Link>
       </p>
     </form>

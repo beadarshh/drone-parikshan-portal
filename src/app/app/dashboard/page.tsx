@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaPlane, FaCheck } from "react-icons/fa";
+import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaPlane } from "react-icons/fa";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { bookingStatusLabel, formatMoney, formatRange } from "@/lib/format";
@@ -87,9 +87,7 @@ export default async function OperatorDashboard() {
         <Panel title="Getting started">
           <ol className="space-y-4 p-5 text-sm">
             <li className="flex gap-3">
-              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${drones > 0 ? "bg-green-600 text-white" : "bg-t23-blue text-white"}`}>
-                {drones > 0 ? <FaCheck aria-hidden="true" /> : "1"}
-              </span>
+              <span className="w-4 shrink-0 text-base font-semibold leading-snug text-ink" aria-hidden="true">1</span>
               <span>
                 <Link href="/app/drones" className="font-semibold">
                   Add your drone details
@@ -98,7 +96,7 @@ export default async function OperatorDashboard() {
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-alt text-xs font-bold text-muted">2</span>
+              <span className="w-4 shrink-0 text-base font-semibold leading-snug text-ink" aria-hidden="true">2</span>
               <span>
                 <Link href="/app/sites" className="font-semibold">
                   Find a testing site
@@ -107,9 +105,11 @@ export default async function OperatorDashboard() {
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-alt text-xs font-bold text-muted">3</span>
+              <span className="w-4 shrink-0 text-base font-semibold leading-snug text-ink" aria-hidden="true">3</span>
               <span>
-                <span className="font-semibold text-ink">Send a booking request</span>
+                <Link href="/app/book" className="font-semibold">
+                  Send a booking request
+                </Link>
                 <span className="block text-xs text-muted">Once the owner approves it, the booking is confirmed.</span>
               </span>
             </li>

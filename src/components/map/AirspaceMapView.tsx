@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { FeatureCollection } from "geojson";
 import SiteMapDynamic from "./SiteMapDynamic";
 import MapFrame, { mapBoxClass } from "./MapFrame";
@@ -10,7 +9,6 @@ import type { MapPoint } from "./SiteMap";
 
 // All airspace volumes on a map of India, with the live sites as dots.
 export default function AirspaceMapView({ points }: { points: MapPoint[] }) {
-  const router = useRouter();
   const [basemap, setBasemap] = useState<"street" | "satellite">("street");
   const [zones, setZones] = useState<FeatureCollection | null>(null);
   const [error, setError] = useState(false);
@@ -44,7 +42,7 @@ export default function AirspaceMapView({ points }: { points: MapPoint[] }) {
           zones={zones}
           basemap={basemap}
           points={points}
-          onPointClick={(slug) => router.push(`/sites/${slug}`)}
+          onPointClick={(slug) => window.open(`/sites/${slug}`, "_blank", "noopener,noreferrer")}
           fitStamp={1}
         />
       </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import { Field, TextInput, inputClass } from "@/components/auth/fields";
+import AddressFields from "./AddressFields";
 import {
   DRONE_CATEGORIES,
   FLIGHT_MODES,
-  INDIAN_STATES,
   WEEKDAYS,
   type Hours,
   type Limits,
@@ -14,7 +14,8 @@ import {
 const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 // The site's name, opening hours and the limits on which drones and flights it accepts.
-export default function DetailsForm({ details, onChange }: { details: SiteDetails; onChange: (d: SiteDetails) => void }) {
+// With requireAddress (when adding a site) the address fields must be filled in; older sites may still have none.
+export default function DetailsForm({ details, onChange, requireAddress = false }: { details: SiteDetails; onChange: (d: SiteDetails) => void; requireAddress?: boolean }) {
   const set = (patch: Partial<SiteDetails>) => onChange({ ...details, ...patch });
   const setHours = (patch: Partial<Hours>) => set({ hours: { ...details.hours, ...patch } });
   const setLimits = (patch: Partial<Limits>) => set({ limits: { ...details.limits, ...patch } });
@@ -28,19 +29,14 @@ export default function DetailsForm({ details, onChange }: { details: SiteDetail
         <Field label="Testing site name" htmlFor="site-name" required>
           <TextInput id="site-name" value={details.name} onChange={(e) => set({ name: e.target.value })} required minLength={3} />
         </Field>
-        <Field label="State or union territory" htmlFor="site-state">
-          <input id="site-state" list="site-states" value={details.state} onChange={(e) => set({ state: e.target.value })} className={inputClass} />
-          <datalist id="site-states">
-            {INDIAN_STATES.map((s) => (
-              <option key={s} value={s} />
-            ))}
-          </datalist>
-        </Field>
+        <AddressFields idPrefix="site" address={details.address} state={details.state} onChange={(v) => set({ address: v.address, state: v.state })} required={requireAddress} />
         <Field label="Description" htmlFor="site-description">
           <textarea id="site-description" rows={5} value={details.description} onChange={(e) => set({ description: e.target.value })} className={inputClass} />
         </Field>
+      </div>
 
-        <h3 className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">Open hours</h3>
+      <div className="space-y-5">
+        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">Open hours</h3>
         <fieldset>
           <legend className="mb-2 text-sm font-semibold text-ink">Days open</legend>
           <div className="flex flex-wrap gap-3">
@@ -65,10 +61,8 @@ export default function DetailsForm({ details, onChange }: { details: SiteDetail
             <TextInput id="hours-close" type="time" value={details.hours.close} onChange={(e) => setHours({ close: e.target.value })} />
           </Field>
         </div>
-      </div>
 
-      <div className="space-y-5">
-        <h3 className="text-sm font-bold uppercase tracking-wide text-muted">Which drones and flights the testing site accepts</h3>
+        <h3 className="pt-2 text-sm font-bold uppercase tracking-wide text-muted">Which drones and flights the testing site accepts</h3>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Heaviest drone (kg)" htmlFor="limit-weight">
             <TextInput id="limit-weight" type="number" min="0" step="0.5" value={details.limits.max_mtow_kg} onChange={(e) => setLimits({ max_mtow_kg: Number(e.target.value) })} />
