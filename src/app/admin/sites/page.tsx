@@ -46,7 +46,7 @@ export default async function AdminSites() {
   return (
     <Panel title={`All testing sites (${sites.length})`}>
       <div className="overflow-x-auto">
-        <table className={`${tableClass} min-w-[70rem]`}>
+        <table className={`${tableClass} lg:min-w-[70rem]`}>
           <thead>
             <tr>
               <th className={thClass}>Testing site</th>

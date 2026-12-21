@@ -92,7 +92,7 @@ export default async function OwnerRequests() {
           <p className="p-5 text-sm text-muted">No requests are waiting. Booking requests for your live testing sites will appear here.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className={`${tableClass} min-w-[56rem]`}>
+            <table className={`${tableClass} lg:min-w-[56rem]`}>
               <thead>
                 <tr>
                   <th className={thClass}>Reference</th>
@@ -139,7 +139,7 @@ export default async function OwnerRequests() {
       <div className="mt-6">
         <Panel title={`All bookings (${all.length})`}>
           <div className="overflow-x-auto">
-            <table className={`${tableClass} min-w-[56rem]`}>
+            <table className={`${tableClass} lg:min-w-[56rem]`}>
               <thead>
                 <tr>
                   <th className={thClass}>Reference</th>

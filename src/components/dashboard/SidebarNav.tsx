@@ -13,10 +13,10 @@ function Count({ n }: { n: number }) {
   const text = n > 99 ? "99+" : String(n);
   return (
     <>
-      <span className="ml-auto hidden min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold leading-5 text-gov-navy lg:inline-flex" aria-hidden="true">
+      <span className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold leading-5 text-gov-navy md:max-lg:hidden" aria-hidden="true">
         {text}
       </span>
-      <span className="absolute right-0.5 top-0 flex min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-4 text-gov-navy lg:hidden" aria-hidden="true">
+      <span className="absolute right-0.5 top-0 hidden min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-4 text-gov-navy md:max-lg:flex" aria-hidden="true">
         {text}
       </span>
       <span className="sr-only">, {n} waiting</span>
@@ -71,7 +71,7 @@ export default function SidebarNav({ items, pending }: { items: SidebarItem[]; p
                 href={item.href}
                 title={waiting ? `${item.label} (${waiting} waiting)` : item.label}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex items-center justify-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium no-underline transition lg:justify-start ${
+                className={`relative flex items-center justify-start gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium no-underline transition md:max-lg:justify-center ${
                   active
                     ? "bg-white/15 text-white"
                     : "text-blue-100/80 hover:bg-white/10 hover:text-white"
@@ -80,8 +80,7 @@ export default function SidebarNav({ items, pending }: { items: SidebarItem[]; p
                 <span className="text-sm" aria-hidden="true">
                   {item.icon}
                 </span>
-                <span className="hidden lg:inline">{item.label}</span>
-                <span className="sr-only lg:hidden">{item.label}</span>
+                <span className="md:max-lg:sr-only">{item.label}</span>
                 {waiting > 0 && <Count n={waiting} />}
               </Link>
             </li>

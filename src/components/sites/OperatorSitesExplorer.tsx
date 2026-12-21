@@ -44,7 +44,7 @@ export default function OperatorSitesExplorer({ sites, drones }: { sites: SiteSu
           </p>
         )}
         <div className="overflow-x-auto">
-          <table className={`${tableClass} min-w-[60rem]`}>
+          <table className={`${tableClass} lg:min-w-[60rem]`}>
             <thead>
               <tr>
                 <th className={thClass}>Testing site</th>

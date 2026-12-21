@@ -19,6 +19,7 @@ import { logout } from "@/app/auth/actions";
 import Logo from "@/components/shell/Logo";
 import SidebarNav, { type SidebarItem } from "./SidebarNav";
 import DashboardTopbar from "./DashboardTopbar";
+import DashboardShell from "./DashboardShell";
 
 const icon = (el: ReactNode) => el;
 
@@ -63,63 +64,63 @@ export default async function DashboardFrame({ role, children }: { role: Role; c
   const pending = await pendingCounts(user);
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-surface-alt">
-      <aside className="flex w-14 shrink-0 flex-col bg-gov-navy text-white lg:w-56">
-        <Link
-          href={home}
-          aria-label={`${site.name}, dashboard`}
-          className="flex h-16 shrink-0 items-center justify-center gap-3 border-b border-r border-line bg-surface-raised px-3 no-underline lg:justify-start lg:px-5"
-        >
-          <Logo height={34} />
-          <span className="hidden leading-tight text-ink lg:block">
-            <span lang="hi" className="block text-[11px]">
-              {site.nameHi}
-            </span>
-            <span className="block text-xs font-bold uppercase tracking-wide">{site.name}</span>
-          </span>
-        </Link>
-        <SidebarNav items={navFor[role]} pending={pending} />
-        <div className="flex items-center justify-center gap-3 border-t border-white/10 p-3 lg:justify-start">
-          <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold"
-            title={user.name}
+    <DashboardShell
+      sidebar={
+        <>
+          <Link
+            href={home}
+            aria-label={`${site.name}, dashboard`}
+            className="flex h-16 shrink-0 items-center justify-start gap-3 border-b border-r border-line bg-surface-raised px-5 pr-12 no-underline md:max-lg:justify-center md:max-lg:px-3 lg:pr-5"
           >
-            {initials(user.name)}
-          </span>
-          <div className="hidden min-w-0 lg:block">
-            <p className="truncate text-[13px] font-semibold">{user.name}</p>
-            <p className="truncate text-[11px] text-blue-100/80">{roleLabel[role]}</p>
-            {user.orgName && <p className="truncate text-[11px] text-blue-200/60">{user.orgName}</p>}
+            <Logo height={34} />
+            <span className="leading-tight text-ink md:max-lg:hidden">
+              <span lang="hi" className="block text-[11px]">
+                {site.nameHi}
+              </span>
+              <span className="block text-xs font-bold uppercase tracking-wide">{site.name}</span>
+            </span>
+          </Link>
+          <SidebarNav items={navFor[role]} pending={pending} />
+          <div className="flex items-center justify-start gap-3 border-t border-white/10 p-3 md:max-lg:justify-center">
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold"
+              title={user.name}
+            >
+              {initials(user.name)}
+            </span>
+            <div className="min-w-0 md:max-lg:hidden">
+              <p className="truncate text-[13px] font-semibold">{user.name}</p>
+              <p className="truncate text-[11px] text-blue-100/80">{roleLabel[role]}</p>
+              {user.orgName && <p className="truncate text-[11px] text-blue-200/60">{user.orgName}</p>}
+            </div>
           </div>
-        </div>
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
+        </>
+      }
+      topbar={
         <DashboardTopbar>
           <form action={logout}>
             <button
               type="submit"
-              className="rounded bg-red-700 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm hover:bg-red-800"
+              className="rounded bg-red-700 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm hover:bg-red-800 sm:px-4"
             >
               Logout
             </button>
           </form>
         </DashboardTopbar>
-        <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto p-5 outline-none md:p-8">
-          {children}
-        </main>
-      </div>
-    </div>
+      }
+    >
+      {children}
+    </DashboardShell>
   );
 }
 
 export function DashboardSkeleton() {
   return (
     <div className="flex h-dvh overflow-hidden bg-surface-alt">
-      <aside className="w-14 shrink-0 bg-gov-navy lg:w-56" />
+      <aside className="hidden w-14 shrink-0 bg-gov-navy md:block lg:w-56" />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="h-16 shrink-0 border-b border-line bg-surface-raised" />
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
           <div className="h-8 w-56 animate-pulse rounded bg-line" />
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[0, 1, 2, 3].map((i) => (

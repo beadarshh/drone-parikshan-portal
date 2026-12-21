@@ -9,14 +9,17 @@ export default function Welcome() {
         <h2 id="welcome-heading" className="border-b border-line pb-3 text-2xl font-semibold text-ink">
           Welcome to <span className="text-t23-blue dark:text-link">{site.name}</span>
         </h2>
-        <p className="mt-4 max-w-3xl text-base text-ink">
-          The portal helps drone operators find a testing site and book it. Register your organisation, add your drones, choose a site
-          that suits them and send one booking request for the pads, runway and items you need, such as power, charging and lodging.
-        </p>
-        <p className="mt-3 max-w-3xl text-base text-ink">
-          Each request is checked as a whole, so a pad or an item can never be booked by two operators at the same time. Once the
-          site owner approves your request, the booking is confirmed.
-        </p>
+        {/* The text fills the width beside the Get started box, in two columns on a wide screen. */}
+        <div className="mt-4 space-y-3 text-base text-ink xl:columns-2 xl:gap-12 xl:space-y-0">
+          <p className="break-inside-avoid">
+            The portal helps drone operators find a testing site and book it. Register your organisation, add your drones, choose a site
+            that suits them and send one booking request for the pads, runway and items you need, such as power, charging and lodging.
+          </p>
+          <p className="break-inside-avoid xl:mt-0">
+            Each request is checked as a whole, so a pad or an item can never be booked by two operators at the same time. Once the
+            site owner approves your request, the booking is confirmed.
+          </p>
+        </div>
         <Link href="/about" className="mt-5 inline-block rounded bg-t23-blue px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-t23-blue-dark">
           Read more
         </Link>

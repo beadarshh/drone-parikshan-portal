@@ -57,7 +57,7 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
     <div className="min-h-screen scroll-smooth bg-white text-base text-ink" style={theme}>
       <title>{`${site.name} | ${site.owner_name}`}</title>
 
-      <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
+      <header className="z-20 md:sticky md:top-0 border-b border-line bg-white/95 backdrop-blur">
         <div className="page-container flex flex-wrap items-center justify-between gap-4 px-4 py-3">
           <a href="#top" className="flex items-center gap-3 no-underline">
             {b.logo ? (
@@ -157,23 +157,25 @@ export default function HostedSite({ data, year }: { data: SiteDetailData; year:
                 <table className="w-full text-left text-base">
                   <thead>
                     <tr className="text-sm uppercase tracking-wide" style={accent}>
-                      <th className="px-4 py-2.5 font-semibold">Facility</th>
-                      <th className="px-4 py-2.5 font-semibold">Availability</th>
-                      <th className="px-4 py-2.5 text-right font-semibold">Price</th>
+                      <th className="px-3 py-2.5 font-semibold sm:px-4">Facility</th>
+                      <th className="hidden px-4 py-2.5 font-semibold sm:table-cell">Availability</th>
+                      <th className="px-3 py-2.5 text-right font-semibold sm:px-4">Price</th>
                     </tr>
                   </thead>
                   <tbody>
                     {provided.map((i) => (
                       <tr key={i.id} className="border-t border-line">
-                        <td className="px-4 py-2.5">
+                        <td className="px-3 py-2.5 sm:px-4">
                           <span className="flex items-center gap-2 font-semibold text-ink">
                             <ItemMarker kind={i.kind} mode={i.mode} />
                             {i.name}
                           </span>
                           <span className="ml-[1.375rem] block text-sm text-muted">{kindInfo(i.kind).label}</span>
+                          {/* On a phone the availability sits under the name, so the price keeps its room. */}
+                          <span className="ml-[1.375rem] block text-sm text-ink sm:hidden">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</span>
                         </td>
-                        <td className="px-4 py-2.5 text-ink">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
-                        <td className="px-4 py-2.5 text-right text-ink">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
+                        <td className="hidden px-4 py-2.5 text-ink sm:table-cell">{i.kind === "pad" || i.kind === "runway" ? "Book by time" : `${i.stock} available`}</td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-right text-ink sm:px-4">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
                       </tr>
                     ))}
                   </tbody>

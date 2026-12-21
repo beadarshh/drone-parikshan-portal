@@ -67,7 +67,7 @@ export default function Hero() {
     <section aria-roledescription="carousel" aria-label="Highlights" className="relative w-full overflow-hidden bg-slate-900">
       <h1 className="sr-only">Drone Parikshan Portal: book drone testing sites online</h1>
 
-      <div className="relative h-[340px] w-full md:h-[460px]" aria-live={playing ? "off" : "polite"}>
+      <div className="relative h-[28rem] w-full sm:h-[24rem] md:h-[460px]" aria-live={playing ? "off" : "polite"}>
         {slides.map((s, i) => (
           <div
             key={s.title}
@@ -87,9 +87,9 @@ export default function Hero() {
               className={`object-cover ${s.position}`}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-gov-navy/90 via-gov-navy/55 to-transparent" />
-            <div className="relative page-container flex h-full flex-col justify-center px-4 pb-24 text-white">
-              <h2 className="max-w-2xl text-3xl font-semibold leading-tight md:text-4xl">{s.title}</h2>
-              <p className="mt-4 max-w-xl text-base font-normal text-blue-50 md:text-lg">{s.text}</p>
+            <div className="relative page-container flex h-full flex-col justify-start px-4 pb-28 pt-8 text-white sm:justify-center sm:pb-24 sm:pt-0">
+              <h2 className="max-w-2xl text-2xl font-semibold leading-tight sm:text-3xl md:text-4xl">{s.title}</h2>
+              <p className="mt-3 max-w-xl text-base font-normal text-blue-50 sm:mt-4 md:text-lg">{s.text}</p>
               <Link
                 href={s.cta.href}
                 className="mt-6 inline-block w-fit rounded bg-white px-7 py-3 text-base font-semibold text-gov-navy no-underline transition hover:bg-gray-100"
@@ -137,7 +137,7 @@ export default function Hero() {
         type="button"
         onClick={() => go(index - 1)}
         aria-label="Previous slide"
-        className="absolute left-2 top-[40%] z-20 flex h-10 w-8 -translate-y-1/2 items-center justify-center bg-black/40 text-white hover:bg-black/60"
+        className="absolute left-2 top-[40%] z-20 hidden h-10 w-8 sm:flex -translate-y-1/2 items-center justify-center bg-black/40 text-white hover:bg-black/60"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
           <path d="M15 4 7 12l8 8" />
@@ -147,7 +147,7 @@ export default function Hero() {
         type="button"
         onClick={() => go(index + 1)}
         aria-label="Next slide"
-        className="absolute right-2 top-[40%] z-20 flex h-10 w-8 -translate-y-1/2 items-center justify-center bg-black/40 text-white hover:bg-black/60"
+        className="absolute right-2 top-[40%] z-20 hidden h-10 w-8 sm:flex -translate-y-1/2 items-center justify-center bg-black/40 text-white hover:bg-black/60"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
           <path d="m9 4 8 8-8 8" />

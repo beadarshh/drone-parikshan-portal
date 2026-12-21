@@ -124,7 +124,7 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
 
       <Panel title={`Bookings on this testing site (${bookings.length})`}>
         <div className="overflow-x-auto">
-          <table className={`${tableClass} min-w-[48rem]`}>
+          <table className={`${tableClass} lg:min-w-[48rem]`}>
             <thead>
               <tr>
                 <th className={thClass}>Reference</th>

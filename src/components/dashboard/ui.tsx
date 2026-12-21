@@ -53,7 +53,7 @@ export function Panel({
   );
 }
 
-export const tableClass = "w-full min-w-[34rem] text-left text-sm";
+export const tableClass = "stack-table w-full text-left text-sm lg:min-w-[34rem]";
 export const thClass = "bg-surface-alt px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted";
 export const tdClass = "border-t border-line px-5 py-3 align-middle text-ink";
 

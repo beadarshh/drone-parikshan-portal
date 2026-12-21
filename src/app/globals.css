@@ -77,12 +77,12 @@
    page-container: the top bar, header, menu and hero. content-container: the sections after the hero, with a
    little more room at the sides. Both keep the same left edge on every screen, apart from that extra margin. */
 @utility page-container {
-  width: min(100% - 2 * clamp(2.25rem, 2.5vw, 3rem), 140rem);
+  width: min(100% - 2 * clamp(1rem, 3vw, 3rem), 140rem);
   margin-inline: auto;
 }
 
 @utility content-container {
-  width: min(100% - 2 * clamp(3.5rem, 5.5vw, 7rem), 140rem);
+  width: min(100% - 2 * clamp(1rem, 5.5vw, 7rem), 140rem);
   margin-inline: auto;
 }
 
@@ -122,6 +122,61 @@
   .animate-marquee {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* Dashboard tables on a phone: each row becomes a small card, with the column name above each value, instead of a
+   wide table you have to scroll sideways (on a phone, and on a tablet where they sit two across). The column names come from the table's header; DashboardShell writes them as
+   ::before rules and then sets data-stack on <main>, so a table is never shown stacked without its labels. */
+@media (max-width: 63.99rem) {
+  main[data-stack] .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  main[data-stack] .stack-table,
+  main[data-stack] .stack-table tbody,
+  main[data-stack] .stack-table tr,
+  main[data-stack] .stack-table td {
+    display: block;
+    width: 100%;
+  }
+  main[data-stack] .stack-table tr {
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+  main[data-stack] .stack-table tbody tr:first-child {
+    border-top: 0;
+  }
+  main[data-stack] .stack-table td {
+    border-top: 0;
+    padding: 0.35rem 1.25rem;
+  }
+  main[data-stack] .stack-table td::before {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+/* On a tablet the row cards sit two across. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  main[data-stack] .stack-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  main[data-stack] .stack-table tr,
+  main[data-stack] .stack-table tbody tr:first-child {
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
   }
 }
 

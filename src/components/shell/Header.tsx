@@ -21,8 +21,8 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-6">
-          <div className="hidden flex-col items-end border-r border-line pr-8 text-right md:flex">
-            <span className="text-lg font-bold uppercase leading-snug tracking-widest text-link">
+          <div className="hidden flex-col items-end border-r border-line pr-5 text-right md:flex lg:pr-8">
+            <span className="whitespace-nowrap text-sm font-bold uppercase leading-snug tracking-wider text-link md:text-base lg:text-lg lg:tracking-widest">
               {site.tagline.split(" ").slice(0, 3).join(" ")}
               <br />
               {site.tagline.split(" ").slice(3).join(" ")}

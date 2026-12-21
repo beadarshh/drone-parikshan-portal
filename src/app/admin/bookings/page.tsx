@@ -37,7 +37,7 @@ export default async function AdminBookings() {
   return (
     <Panel title={`All bookings (${rows.length})`}>
       <div className="overflow-x-auto">
-        <table className={`${tableClass} min-w-[60rem]`}>
+        <table className={`${tableClass} lg:min-w-[60rem]`}>
           <thead>
             <tr>
               <th className={thClass}>Reference</th>

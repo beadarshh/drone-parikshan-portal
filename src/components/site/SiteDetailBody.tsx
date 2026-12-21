@@ -10,6 +10,10 @@ import ItemMarker from "./ItemMarker";
 import { zoneInfo, zoneLabel, zonePermission } from "@/config/airspace";
 
 // A site's map, items, rules and airspace. The caller supplies the booking button.
+type ItemRow = SiteDetailData["items"][number];
+const availability = (i: ItemRow) =>
+  `${i.kind === "pad" || i.kind === "runway" ? "Bookable by time" : `${i.stock} in stock`}${i.rules?.lead_time_h ? `, ${i.rules.lead_time_h} h notice` : ""}${i.rules?.approval === "required" ? ", owner approval" : ""}`;
+
 export default function SiteDetailBody({ data, action }: { data: SiteDetailData; action: ReactNode }) {
   const { site, geo, items, zoneRows } = data;
   const limits = site.limits as SiteLimits | null;
@@ -43,31 +47,31 @@ export default function SiteDetailBody({ data, action }: { data: SiteDetailData;
             Pads, items and services
           </h2>
           <div className="mt-3 overflow-x-auto rounded border border-line">
-            <table className="w-full min-w-[32rem] text-left text-sm">
+            <table className="w-full text-left text-sm">
               <thead>
                 <tr className="bg-surface-alt text-xs uppercase tracking-wide text-muted">
-                  <th className="px-4 py-2">Name</th>
-                  <th className="px-4 py-2">Type</th>
-                  <th className="px-4 py-2">Available</th>
-                  <th className="px-4 py-2">Price</th>
+                  <th className="px-3 py-2 sm:px-4">Name</th>
+                  <th className="hidden px-4 py-2 sm:table-cell">Type</th>
+                  <th className="hidden px-4 py-2 sm:table-cell">Available</th>
+                  <th className="px-3 py-2 sm:px-4">Price</th>
                 </tr>
               </thead>
               <tbody>
                 {provided.map((i) => (
                   <tr key={i.id} className="border-t border-line">
-                    <td className="px-4 py-2 font-semibold text-ink">
+                    <td className="px-3 py-2 font-semibold text-ink sm:px-4">
                       <span className="inline-flex items-center gap-2">
                         <ItemMarker kind={i.kind} mode={i.mode} />
                         {i.name}
                       </span>
+                      {/* On a phone the type and availability sit under the name, so the price keeps its room. */}
+                      <span className="ml-[1.375rem] block text-xs font-normal text-muted sm:hidden">
+                        {kindInfo(i.kind).label}, {availability(i)}
+                      </span>
                     </td>
-                    <td className="px-4 py-2 text-ink">{kindInfo(i.kind).label}</td>
-                    <td className="px-4 py-2 text-ink">
-                      {i.kind === "pad" || i.kind === "runway" ? "Bookable by time" : `${i.stock} in stock`}
-                      {i.rules?.lead_time_h ? `, ${i.rules.lead_time_h} h notice` : ""}
-                      {i.rules?.approval === "required" ? ", owner approval" : ""}
-                    </td>
-                    <td className="px-4 py-2 text-ink">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
+                    <td className="hidden px-4 py-2 text-ink sm:table-cell">{kindInfo(i.kind).label}</td>
+                    <td className="hidden px-4 py-2 text-ink sm:table-cell">{availability(i)}</td>
+                    <td className="whitespace-nowrap px-3 py-2 text-ink sm:px-4">{i.price > 0 ? `${formatMoney(i.price)}${i.unit ? ` per ${i.unit}` : ""}` : "Free"}</td>
                   </tr>
                 ))}
               </tbody>

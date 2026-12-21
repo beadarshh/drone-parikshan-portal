@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { MenuButton } from "./DashboardShell";
 
 // What each dashboard address is called in the top bar. An address that is not listed here (a booking, a
 // site) takes the "details" name of the list above it.
@@ -69,10 +70,11 @@ export default function DashboardTopbar({ children }: { children: ReactNode }) {
   const title = crumbs[crumbs.length - 1]?.label ?? "Dashboard";
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface-raised px-5 md:px-8">
-      <div className="min-w-0">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface-raised px-4 sm:px-5 md:gap-4 md:px-8">
+      <MenuButton />
+      <div className="min-w-0 flex-1">
         <h1 className="truncate text-lg font-bold leading-tight text-ink">{title}</h1>
-        <nav aria-label="Breadcrumb" className="text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="hidden text-xs text-muted sm:block">
           <ol className="flex flex-wrap items-center gap-1.5">
             {crumbs.map((c, i) => (
               <li key={`${i}-${c.href}`} className="flex items-center gap-1.5">

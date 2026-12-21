@@ -18,7 +18,7 @@ export default async function AdminOrganisations() {
   return (
     <Panel title={`All organisations (${orgs.length})`}>
       <div className="overflow-x-auto">
-        <table className={`${tableClass} min-w-[64rem]`}>
+        <table className={`${tableClass} lg:min-w-[64rem]`}>
           <thead>
             <tr>
               <th className={thClass}>Organisation</th>

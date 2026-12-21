@@ -41,7 +41,7 @@ export default async function AdminOverview() {
       <div className="mt-6">
         <Panel title={`New site owners waiting for approval (${pending.length})`}>
           <div className="overflow-x-auto">
-            <table className={`${tableClass} min-w-[52rem]`}>
+            <table className={`${tableClass} lg:min-w-[52rem]`}>
               <thead>
                 <tr>
                   <th className={thClass}>Organisation</th>
